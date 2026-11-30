@@ -71,4 +71,13 @@ const LEARN_CH = {"hWtmauUMYD8":["13A","Topic 13 A Greedy Algorithms and DP",474
 "0tQ3ah0Fddw":["12B","Topic 12 B DP Steps and LCS Example",1032,[[0,"Introduction to DP"],[60,"DP conditions"],[133,"Problem solving steps"],[298,"LCS problem definition"],[423,"Brute force and redundancy"],[560,"Optimal substructure proof"],[780,"Recursive formula"]]],
 "QzgqDJIJtNY":["12D","Topic 12 D DP Applications Summary",1080,[[0,"Introduction"],[20,"Matrix Chain Multiplication"],[377,"Optimal Binary Search Trees"],[813,"Optimal Substructure"],[929,"Summary"]]],
 "V5hZoJ6uK-s":["MIT15","Lec 15 | MIT 6.046J / 18.410J Introduction to Algorithms (SMA 5503), Fall 2005",4260,[[0,"Dynamic Programming"],[473,"Checking Subsequences"],[975,"Theorem"],[1495,"Proof"],[2030,"Code"],[2280,"Recursion"],[2550,"Memoization"]]],
-"dFObo5BeJ0k":["12C","Topic 12 C LCS Example Continued",1073,[[0,"Optimal substructure analysis"],[160,"Dynamic programming solution"],[601,"Step-by-step table example"],[1020,"Review and takeaways"]]]};
+"dFObo5BeJ0k":["12C","Topic 12 C LCS Example Continued",1073,[[0,"Optimal substructure analysis"],[160,"Dynamic programming solution"],[601,"Step-by-step table example"],[1020,"Review and takeaways"]]],
+// ---- final-exam topics: no chapter data yet, so learning-path clips play whole ----
+"3Q0IJgyuVEM":["20A","Topic 20 A Maximum Flow Intro",0,[]],
+"TDO4dwq4fKI":["20B","Topic 20 B Residuals and Augmenting Flows",0,[]],
+"TTFOk0miZ6k":["20C","Topic 20 C Flow Algorithms and Applications",0,[]],
+"Cm_c_y2z0HY":["24A","Topic 24 A NP-Completeness",0,[]],
+"H4OYXaVkLA4":["24B","Topic 24 B An NP-Complete Problem",0,[]],
+"J5l-crl0LgA":["24C","Topic 24 C NP-Complete Problems",0,[]],
+"hdch8ioLRqE":["25A","Topic 25 A Approximation Algorithms",0,[]],
+"a0fkEdx_K3g":["25B","Topic 25 B Approximation Strategies",0,[]]};

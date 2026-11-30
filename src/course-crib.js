@@ -29,7 +29,7 @@ function cribRender(md, pre){
   secs.forEach(s => s.tiles.forEach(t => t.size = cribTileSize(t.body)));
   return {title, intro, secs};
 }
-const cribTag = g => g.name.replace('Midterm ', 'MT');
+const cribTag = g => g.id === 'final' ? 'Final' : g.name.replace('Midterm ', 'MT');
 const cribPdf = g => `pdf/${cribTag(g)}-Crib-Sheet.pdf`;
 const cribDl = (g, cls) => `<a class="btn ${cls}" href="${cribPdf(g)}" download="ICS311-${cribTag(g)}-Crib-Sheet.pdf">Download the 2-page PDF</a>`;
 const cribHead = (g, kicker, title, sub, meta, actions) => `<header class="cx-head">

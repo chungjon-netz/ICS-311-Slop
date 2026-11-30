@@ -4,6 +4,13 @@ Release notes for the ICS 311 Algorithms Study Hub. Entries are grouped by versi
 
 ---
 
+## v1.6 — Final Exam Review Section (2026-11-30)
+
+A dedicated, cumulative review section for the final exam.
+
+- **Final Exam learning path.** A four-unit guided path covering the post-MT4 topics — max flow & min cut, NP-completeness, approximation algorithms, and parallel algorithms — with screencast links and generated unit tests (all model solutions verified to grade 100/A).
+- **Cumulative crib sheet.** A new Final Exam crib sheet spanning every major topic from weeks 1–16 — ADTs, growth & recurrences, divide & conquer, heaps, BSTs/red-black, hashing, sorting & selection, backtracking, dynamic programming, greedy, graph algorithms, union-find, MSTs, shortest paths, max flow, NP-completeness, approximation, and parallelism — organized as a master table, per-topic cards, exam pathways, curveballs, and a rapid-recall list, with a printable two-page PDF.
+
 ## v1.5 — Lecture Notes, Crib Sheets & Learning Paths (2026-11-25)
 
 A major content expansion covering Midterms 1–4 and the cumulative final.

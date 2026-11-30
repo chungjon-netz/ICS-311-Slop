@@ -96,7 +96,7 @@ function mountLearnPath(g, units){
   setTimeout(() => lrnProgress(gid), 0);   // `store` (app.js) is initialized after this file runs
 }
 const LEARN_PATHS = {};
-[['mt1', 'LEARN_MT1'], ['mt2', 'LEARN_MT2'], ['mt3', 'LEARN_MT3'], ['mt4', 'LEARN_MT4']].forEach(([id, v]) => { try { LEARN_PATHS[id] = eval(v); } catch (e) {} });
+[['mt1', 'LEARN_MT1'], ['mt2', 'LEARN_MT2'], ['mt3', 'LEARN_MT3'], ['mt4', 'LEARN_MT4'], ['final', 'LEARN_FINAL']].forEach(([id, v]) => { try { LEARN_PATHS[id] = eval(v); } catch (e) {} });
 const lrnStates = {};
 const lrnSave = gid => { try { localStorage.setItem('ics311-learn-' + gid, JSON.stringify(lrnStates[gid])); } catch (e) {} };
 GROUPS.filter(g => LEARN_PATHS[g.id]).forEach(g => {
