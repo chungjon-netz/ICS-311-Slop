@@ -4,6 +4,17 @@ Release notes for the ICS 311 Algorithms Study Hub. Entries are grouped by versi
 
 ---
 
+## v1.5 — Lecture Notes, Crib Sheets & Learning Paths (2026-11-25)
+
+A major content expansion covering Midterms 1–4 and the cumulative final.
+
+- **Professor's lecture on every topic page.** Collapsible lecture-style cards — intuition, CLRS 4e textbook grounding, a worked example, and exam strategy — now appear before the practice Q&A on all 29 topic pages. Professor's Corner deep dives were folded into this section, and all 10 MT4 topics received expanded deep dives.
+- **Exercise-inspired practice.** Weeks 1–6 gained 37 multiple-choice and 12 pseudocode problems; weeks 7–11 gained 40 multiple-choice and 7 pseudocode problems with professor notes. Pseudocode rubrics were fixed so every model solution grades 100/A.
+- **Dummy mode notes.** Kid-level ("ELI5") explanations now sit above learn/review boxes, and deep-dive content was rewritten in plainer language.
+- **Crib sheets.** Printable two-page crib sheets for Midterms 1–4 with inline math styling, a modular card layout, an MT4 crib-sheet guide with dummy notes, and PDF export.
+- **Learning paths.** Guided study paths for the final exam's post-MT4 topics (sectioned screencasts plus generated unit tests) and for Midterms 1–3.
+- **Performance & fixes.** Page widgets lazy-mount and off-screen blocks render lazily, eliminating scroll jank; a mobile layout regression was fixed; step-through visualizers and deep dives were restored after being lost in a rebuild; the Master Theorem 4e statement was corrected; a malformed bold tag in the NP-completeness lecture was fixed.
+
 ## v1.4 — Practice Feedback & Review (2026-11-09)
 
 The practice experience now provides instructional feedback on every attempt.
