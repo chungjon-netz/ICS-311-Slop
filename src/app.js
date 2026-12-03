@@ -50,13 +50,13 @@ const BASE_EXAMPLES = {
   t19:'Floyd-Warshall: d[i][j] = min(d[i][j], d[i][k] + d[k][j]) for every intermediate k — Θ(V³) but trivially correct for dense graphs.',
   t20:'Ford-Fulkerson: keep finding an augmenting path in the residual graph and pushing its bottleneck capacity until no path remains — that flow is maximum.',
   t24:'Reduction example: to prove a problem NP-hard, transform a known NP-hard problem into it in polynomial time — e.g., reduce 3-SAT to CLIQUE.',
-  t25:'Greedy vertex cover: repeatedly pick an uncovered edge\'s endpoint — you get a cover at most twice the optimum, a 2-approximation in polynomial time.',
-  t22:'Brent\'s theorem: parallel time T₁ ≤ W/P + O(S) — total work W spread over P processors plus the longest dependency chain S.',
+  t25:'APPROX-VERTEX-COVER: pick any uncovered edge and add BOTH endpoints, repeat. The picked edges share no endpoints, and any cover needs one endpoint of each, so |C| ≤ 2·OPT. (Adding only one endpoint has no such guarantee: on a star it can take every leaf.)',
+  t22:'Greedy scheduling bound: T_P ≤ T₁/P + T∞ — total work T₁ spread over P processors plus the span T∞ (the longest dependency chain). E.g. T₁ = 1000, T∞ = 10, P = 4 gives T_P ≤ 260.',
   ds:'MAKE-SET a, b, c; UNION(a,b); UNION(b,c); FIND-SET(a) and FIND-SET(c) return the same root — all three are now one set.',
   mst:'Three vertices a, b, c with edges ab = 1, bc = 2, ac = 3: the MST takes ab and bc for total 3 — the safe-edge theorem guarantees the cheapest crossing edge is safe.',
   kruskal:'Edges sorted: (a,b)=1 accept, (b,c)=2 accept, (a,c)=3 reject — FIND-SET(a) = FIND-SET(c) already, so it would close a cycle.',
   prim:'From root a with edges ab = 5, ac = 3, bc = 1: extract a, keys become b:5, c:3; extract c (key 3), then b drops to 1 via c. Tree weight = 4.',
-  fib:'A degree-3 node must have children of degree ≥ 0, 1, 1 — cascading cuts keep that ordering, which is what forces size(x) ≥ F_{k+2} and D(n) = O(lg n).'
+  fib:'A degree-3 node must have children of degree ≥ 0, 0, 1 (the i-th child has degree ≥ i − 2) — cascading cuts keep that ordering, which is what forces size(x) ≥ F_{k+2} and D(n) = O(lg n).'
 };
 const DEDUCTION_MC = [
   'Pin down exactly what is being asked — a definition, a cost, or a behavior.',
@@ -187,6 +187,7 @@ function renderGrade(r, q){
 
 // ======================= TOPIC Q&A WIDGETS =======================
 function mountQA(el){
+  if (el.dataset.on) return; el.dataset.on = '1';
   const topics = (el.dataset.topics || el.dataset.topic || '').split(',').filter(Boolean); let mode = 'mixed';
   el.innerHTML = `<div class="qa-head"><h3>🧠 Topic Q&amp;A <span class="pill">random</span></h3>
     <div class="row"><div class="seg">${[['mixed', 'Mixed'], ['mc', 'Multiple choice'], ['code', 'Pseudocode']].map(([k, l]) => `<button data-m="${k}" class="${k === mode ? 'on' : ''}">${l}</button>`).join('')}</div>
@@ -330,13 +331,15 @@ function route(){
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('hidden', p.id !== 'page-' + id));
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('active', a.dataset.page === id));
   const act = document.querySelector('.nav a.active'); if (act && act.closest('details')) act.closest('details').open = true;
-  mountDeep(document.getElementById('page-' + id));
+  const pg = document.getElementById('page-' + id);
+  mountDeep(pg);
+  if (pg) pg.querySelectorAll('.qa[data-topic], .qa[data-topics]').forEach(mountQA);
+  mountLectureFor(id); extrasFor(id);
   document.querySelector('.sidebar').classList.remove('open');
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
 mountExtras(); renderHome(); renderVideos(); renderPractice(); mountKruskal(); mountPrim(); mountPS(); mountTheme();
-document.querySelectorAll('.qa[data-topic], .qa[data-topics]').forEach(mountQA);
 route();
 
 function mountTheme(){
