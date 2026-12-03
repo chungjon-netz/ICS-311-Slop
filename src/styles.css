@@ -484,5 +484,14 @@ a.chip.link:hover{border-color:var(--accent2);text-decoration:none}
 :is([data-theme=light],[data-theme=green]) .tool input{background:#fff;color:var(--text)}
 .stp{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
 .stp>*{min-width:0}
+/* ground-up explanations (ground.js) */
+.ground h4{margin:18px 0 6px;color:var(--accent2);font-size:1rem}
+.ground h4:first-child{margin-top:4px}
+.ground .gr-list li{margin:6px 0}
+.ground details.gr-q{border:1px dashed var(--border);border-radius:10px;padding:8px 12px;margin:8px 0;background:var(--panel)}
+.ground details.gr-q>summary{cursor:pointer;font-weight:600}
+.ground details.gr-q>div{margin-top:8px}
+.lrn-ground{margin:14px 0}
+.lrn-ground .gr-topic{margin:22px 0 4px;padding-top:12px;border-top:1px solid var(--border)}
 
 @media (max-width:900px){.stp{grid-template-columns:minmax(0,1fr)}}

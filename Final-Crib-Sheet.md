@@ -153,6 +153,10 @@
 - **Ford-Fulkerson** O(E·|f*|) integer capacities; **Edmonds-Karp** (BFS shortest augmenting path) **O(VE²)**.
 - **Max-flow min-cut theorem** (the whole exam answer): f max ⇔ no augmenting path in G_f ⇔ |f| = c(S,T) for some cut. To certify optimality, exhibit the cut — S = vertices reachable from s in the final G_f.
 - Modeling: **bipartite matching** (s→L, unit caps, R→t); vertex capacities → split v into v_in→v_out; multiple sources/sinks → super-source/sink; edge-disjoint paths → unit capacities (Menger); min removal to disconnect → min cut.
+- **Cut capacity vs net flow (the common slip):** capacity c(S,T) adds only S→T edges. Net flow adds S→T flow and *subtracts* T→S flow. The net flow across every cut equals |f|, so |f| ≤ every cut's capacity.
+- **Why the reachable set S is a min cut:** every S→T edge is full (else its far end would be reachable) and every T→S edge carries 0 (else its backward residual edge would be usable), so |f| = c(S,T).
+- **Search in G_f, update in G:** find the augmenting path in the residual graph, change the flow numbers in the original graph (forward edge: add; backward edge: subtract), then rebuild G_f.
+- **CLRS trace (Edmonds-Karp):** s→v1→v3→t (+12), s→v2→v4→t (+4), s→v2→v4→v3→t (+7) gives |f| = 23. Min cut S = {s, v1, v2, v4}: 12 + 7 + 4 = 23.
 
 ## 16. Topic 24 · NP-Completeness
 
@@ -160,6 +164,9 @@
 - **A ≤ₚ B** = poly-time instance map preserving yes/no. To prove B is NPC: (1) B ∈ NP — name the certificate and verifier; (2) reduce a **known** NPC problem A **to** B — direction is everything, and the construction must itself be poly-time.
 - **Cook-Levin:** CIRCUIT-SAT is the bootstrapped NPC problem. Chain: SAT → 3-CNF-SAT → CLIQUE → VERTEX-COVER (complement graph: k-clique ⇔ independent set k ⇔ cover n − k) → HAM-CYCLE → TSP; 3-CNF-SAT → SUBSET-SUM (weakly NPC — pseudo-poly DP exists).
 - Pitfalls: "NP = not polynomial" is wrong; both halves of NPC required; exponential reduction proves nothing; NPC problems are decidable, not "unsolvable"; optimization versions inherit the hardness of their decision versions.
+- **Direction memory aid:** A ≤ₚ B reads "B is at least as hard as A". Put the new problem on the big side: KNOWN ≤ₚ NEW. The proof starts "given any instance of KNOWN, build…". Reducing NEW to SAT proves nothing, since every NP problem reduces to SAT.
+- **Why complement works:** clique vertices are pairwise joined in G, so none are joined in Ḡ; every Ḡ edge has an endpoint outside the clique, so the other n − k vertices cover Ḡ. **HAM-CYCLE → TSP:** cost 0 on G's edges, 1 on non-edges, ask for a tour of cost ≤ 0.
+- **Pseudo-polynomial:** O(n·t) is polynomial in the *value* t but t takes only lg t bits, so it is exponential in input length. That's why SUBSET-SUM stays NPC.
 
 ## 17. Topic 25 · Approximation Algorithms
 
@@ -167,6 +174,11 @@
 - **Vertex cover, ratio 2:** take both endpoints of each edge of a maximal matching; |C| = 2|A| and |C*| ≥ |A| since every cover must cover the matching. The proof pattern: bound OPT below by a witness the algorithm builds.
 - **Metric TSP, ratio 2:** MST (≤ OPT since a tour minus an edge is a spanning tree) → preorder DFS walk → shortcut repeats (triangle inequality bounds each shortcut). **General TSP has no constant-ratio poly algorithm unless P = NP** — it would solve HAM-CYCLE.
 - **Set cover, ratio H(d) ≈ ln d:** greedy picks the set covering the most uncovered elements; the logarithmic tier between the constant-approximable and the inapproximable.
+- **Ratio in numbers:** minimizing, OPT 10 and yours 15 gives 1.5; maximizing, OPT 10 and yours 8 gives 10/8 = 1.25. Always the bigger over the smaller, so ρ ≥ 1.
+- **Both endpoints, not one:** picking one endpoint per uncovered edge can take every leaf of a star (ratio n). Tight case for the 2-approx: a single edge (C = 2, OPT = 1).
+- **Why general TSP can't be approximated:** edges of G cost 1, non-edges cost ρ|V| + 1. A ρ-approx tour has cost ≤ ρ|V| iff G has a Hamiltonian cycle, so it would decide HAM-CYCLE.
+- **Also on the reading (CLRS 35.4):** random assignment satisfies 7/8 of 3-CNF clauses in expectation (8/7-approx). Weighted vertex cover: solve the LP with 0 ≤ x ≤ 1, take x(v) ≥ ½; w(C) ≤ 2·LP ≤ 2·OPT.
+- **Approximation doesn't transfer across reductions:** VC has a 2-approx, general TSP has none, though both are NPC.
 
 ## 18. Topic 22 · Parallel Algorithms
 
@@ -174,6 +186,10 @@
 - **Work T₁** = serial total; **span T∞** = critical-path length; **parallelism** = T₁/T∞ = max useful speedup. Serial composition: work and span both add. Parallel composition: work adds, spans take max.
 - **Laws:** T_P ≥ T₁/P (work law) and T_P ≥ T∞ (span law); a **greedy scheduler** achieves T_P ≤ T₁/P + T∞ — near-optimal when T₁/T∞ ≫ P.
 - P-FIB: T₁ = Θ(φⁿ), T∞ = Θ(n) ⇒ huge parallelism. Parallel merge sort with serial merge: work Θ(n lg n), span Θ(n) ⇒ parallelism only Θ(lg n). Write both recurrences, solve each, then divide.
+- **Worked span:** spawn B (work 10, span 10); C (work 6, span 3); sync; D (work 4, span 4). Work = 20, span = max(10, 3) + 4 = 14, parallelism ≈ 1.4.
+- **Bounds in numbers:** T₁ = 1000, T∞ = 10. P = 4: 250 ≤ T_P ≤ 260. P = 100: 10 ≤ T_P ≤ 20. More than 100 processors can't give more than 100× speedup.
+- **Race in one line:** two parallel x = x + 1 can both read 0 and both write 1. Fix by giving each strand its own output cell (P-MAT-VEC's y[i]); that's also why its inner loop stays serial.
+- Parallelism gains at most a factor of P. It never changes the complexity class. (The course notes print the greedy bound as T₁ + T∞; that's a typo for T₁/P + T∞.)
 
 ## 19. Every proof pattern on the final (index)
 

@@ -24,6 +24,7 @@ function lrnUnitHTML(u, n){
   const chips = u.topics.map(id => TMETA[id] ? `<a class="pill" href="#${id}" style="color:${TMETA[id].color}">${TMETA[id].num || ''} ${TMETA[id].short}</a>` : '').join(' ');
   return `<details class="card lrn-unit" id="lrn-${u.id}" open><summary><h2><span class="lrn-num">Unit ${n}</span> ${u.title}</h2><span class="pill lrn-uprog" data-u="${u.id}"></span></summary>
     <div class="row lrn-res">${chips}<span class="pill">📖 ${u.reading}</span>${notes ? `<a class="pill" href="${notes}" target="_blank" rel="noopener">📝 ${u.notes} lecture notes ↗</a>` : ''}<span class="pill">🎬 ${vids.size ? vids.size + ' screencast' + (vids.size > 1 ? 's' : '') + ', split into sections' : 'no course screencast; use the notes'}</span></div>
+    ${u.topics.some(t => GROUND[t]) ? `<details class="card lrn-ground" open><summary><h3>Start from zero: the ground-up explanation</h3></summary><p class="stat-label">Read this first if the topic feels unfamiliar. It builds the vocabulary and intuition the lessons below assume. The same explanation appears at the top of the topic page.</p>${u.topics.filter(t => GROUND[t]).map(t => `${u.topics.length > 1 ? `<h3 class="gr-topic">${TMETA[t] ? TMETA[t].short : t}</h3>` : ''}${groundHTML(t)}`).join('')}</details>` : ''}
     ${u.lessons.map((l, i) => `<div class="lrn-lesson" id="lrn-${u.id}-${i + 1}">
       <h3><span class="lrn-num">${n}.${i + 1}</span> ${l.h}</h3>
       <div class="lrn-body">${l.body}</div>
