@@ -503,7 +503,79 @@ a.chip.link:hover{border-color:var(--accent2);text-decoration:none}
 .lrn-ground{margin:14px 0}
 .lrn-ground .gr-topic{margin:22px 0 4px;padding-top:12px;border-top:1px solid var(--border)}
 
-@media (max-width:900px){.stp{grid-template-columns:minmax(0,1fr)}}
+/* topic pages: hero header + study-hub tabs (layout.js) */
+.tp-head{position:relative;padding:22px 24px 18px;border:1px solid var(--border);border-radius:var(--radius);background:linear-gradient(135deg,color-mix(in srgb,var(--tc,var(--accent)) 10%,transparent),var(--panel) 60%);box-shadow:inset 4px 0 0 var(--tc,var(--accent))}
+.tp-head h1{margin-bottom:8px}.tp-head .lead{margin-bottom:4px}.tp-head .eli5-box{margin-bottom:0}
+.tp-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px calc(-1 * clamp(18px,3vw,64px)) 18px;padding:10px clamp(18px,3vw,64px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.tp-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.tp-tabs::-webkit-scrollbar{display:none}
+.tp-tab{display:inline-flex;align-items:center;gap:6px;flex:none;padding:8px 13px;border:1px solid transparent;border-radius:10px;background:none;color:var(--muted);font:600 .9rem var(--sans);cursor:pointer;white-space:nowrap;transition:.15s}
+.tp-tab:hover{color:var(--text);background:var(--panel)}
+.tp-tab.on{color:var(--text);background:var(--panel2);border-color:var(--border);box-shadow:inset 0 -3px 0 var(--accent)}
+.tp-tab:focus-visible{outline:2px solid var(--accent2);outline-offset:1px}
+.tp-tab .ck{color:var(--good);font-size:.78rem}
+.tp-tab[data-tab=all]{margin-left:6px;border-left:1px solid var(--border);border-radius:0 10px 10px 0}
+.tp-tools{display:flex;align-items:center;gap:8px;flex:none}
+.tp-panel>.tp-ptitle{display:none}
+.tp-all .tp-panel>.tp-ptitle{display:block;margin-top:44px;padding-top:18px;border-top:1px solid var(--border)}
+.tp-all .tp-panel:first-child>.tp-ptitle{margin-top:0;border-top:0;padding-top:0}
+.tp-all .tp-next{display:none}
+.tp-panel>h2:nth-child(2),.tp-lec-slot>.lecture-block>h2:first-child{margin-top:4px}
+.tp-next{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:32px 0 8px;padding-top:18px;border-top:1px dashed var(--border)}
+.tp-panel [id]{scroll-margin-top:80px}
+
+/* Cornell notes: cue column | notes, summary strip underneath */
+.cornell{display:grid;grid-template-columns:minmax(220px,27%) minmax(0,1fr);border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);overflow:clip}
+.cn-cue{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;padding:18px 16px 22px;font-size:.92rem}
+.cn-cue h4{margin:18px 0 8px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
+.cn-cue h4:first-child{margin-top:0}
+.cn-tip{margin:-4px 0 8px;color:var(--dim);font-size:.8rem}
+.cn-cue details{border:1px solid var(--border);border-radius:10px;padding:7px 10px;margin:6px 0;background:var(--panel)}
+.cn-cue details>summary{cursor:pointer;font-weight:600;line-height:1.35}
+.cn-cue details[open]{background:var(--panel2)}
+.cn-cue details>div{margin-top:6px;color:var(--muted);font-size:.88rem}
+.cn-term>summary{color:var(--text)}
+.cn-outline{margin:0;padding-left:20px}.cn-outline li{margin:4px 0}.cn-outline a{color:var(--text)}
+.cn-main{min-width:0;padding:20px 26px 24px;border-left:2px solid rgba(239,68,68,.45)}
+.cn-main>:first-child,.cn-main>.ground>:first-child{margin-top:0}
+.cn-main>.diagram-card{margin-bottom:18px}
+.cn-sum{grid-column:1/-1;padding:16px 24px 20px;border-top:2px solid rgba(239,68,68,.45);background:linear-gradient(135deg,rgba(139,92,246,.07),rgba(34,211,238,.04))}
+.cn-sum-h{margin:0 0 6px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
+.cn-sum h4{margin:10px 0 6px}
+
+/* read aloud (tts.js) */
+::highlight(tts-word){background-color:#facc15;color:#111827}
+.tts-cur{outline:2px solid rgba(250,204,21,.55);outline-offset:3px;border-radius:6px;background-color:rgba(250,204,21,.07)}
+.tts-fab{position:fixed;right:20px;bottom:20px;z-index:40;padding:10px 16px;border:1px solid var(--border);border-radius:999px;background:var(--bg2);color:var(--text);font:600 .9rem var(--sans);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.tts-fab:hover{border-color:var(--accent)}
+.tts-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:46;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 24px);padding:8px 10px;border:1px solid var(--border);border-radius:16px;background:var(--bg2);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.tts-bar[hidden],.tts-fab[hidden],.tts-set[hidden]{display:none}
+.tts-bar>button{min-width:38px;height:38px;border:1px solid var(--border);border-radius:10px;background:var(--panel2);color:var(--text);font-size:1rem;cursor:pointer}
+.tts-bar>button:hover{border-color:var(--accent)}
+.tts-bar>.tts-main{background:var(--accent);border-color:transparent;color:#fff}
+.tts-bar select,.tts-set input{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 8px;font:inherit;font-size:.85rem;max-width:100%}
+.tts-status{font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;padding:0 4px}
+.tts-set{position:absolute;bottom:calc(100% + 8px);right:0;width:min(420px,calc(100vw - 24px));max-height:70vh;overflow:auto;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--bg2);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.tts-set h4{margin:0 0 8px}
+.tts-set label{display:flex;flex-direction:column;gap:4px;margin:10px 0;font-size:.85rem;font-weight:600}
+.tts-row{display:flex;gap:6px}.tts-row input{flex:1;min-width:0}
+.tts-set .tts-msg{margin:-4px 0 6px}
+body:has(.tts-bar:not([hidden])) main{padding-bottom:120px}
+@media (min-width:901px){body:has(main>.page:not(.hidden) .tp-tools) .tts-fab{display:none}}
+
+@media (max-width:900px){
+  .stp{grid-template-columns:minmax(0,1fr)}
+  .tp-bar{padding-right:100px;margin-top:12px}
+  .tp-tools{display:none}
+  .tp-tab{padding:8px 10px}
+  .cornell{grid-template-columns:minmax(0,1fr)}
+  .cn-main{order:1;border-left:0;padding:18px 16px}
+  .cn-cue{order:2;position:static;max-height:none;border-top:2px solid rgba(239,68,68,.45)}
+  .cn-sum{order:3}
+  .cn-sum{padding:14px 16px 18px}
+  .tts-fab{right:12px;bottom:12px}
+  .tts-status{display:none}
+}
 
 </style>
 </head>
@@ -2223,10 +2295,13 @@ function extrasFor(id){
   const page = document.getElementById('page-' + id); if (!page || page.dataset.extras) return;
   const e = ELI5[id]; if (!e || !DIAGRAMS[id]){ page.dataset.extras = '1'; return; }
   page.dataset.extras = '1';
+  const box = `<div class="eli5-box kid-only fade"><div class="eli5-head"><span class="eli5-badge">🧒 Simple mode</span><h3>${e.title}</h3></div><ul>${e.pts.map(p => `<li>${p}</li>`).join('')}</ul></div>`;
+  const pic = `<div class="card diagram-card"><div class="dg-head"><h3>🖼️ Picture it</h3><span class="pill">diagram</span></div>${DIAGRAMS[id]()}</div>`;
+  const head = page.querySelector(':scope > .tp-head'), notes = page.querySelector('.tp-panel[data-tab="notes"] .cn-main');
+  if (head){ head.insertAdjacentHTML('beforeend', box); (notes || head).insertAdjacentHTML(notes ? 'afterbegin' : 'beforeend', pic); return; }
   const lead = page.querySelector(':scope > p.lead');
   let anchor = lead && lead.nextElementSibling && lead.nextElementSibling.classList.contains('row') ? lead.nextElementSibling : lead;
-  const html = `<div class="eli5-box kid-only fade"><div class="eli5-head"><span class="eli5-badge">🧒 Simple mode</span><h3>${e.title}</h3></div><ul>${e.pts.map(p => `<li>${p}</li>`).join('')}</ul></div>
-    <div class="card diagram-card"><div class="dg-head"><h3>🖼️ Picture it</h3><span class="pill">diagram</span></div>${DIAGRAMS[id]()}</div>`;
+  const html = box + pic;
   if (anchor) anchor.insertAdjacentHTML('afterend', html); else page.insertAdjacentHTML('afterbegin', html);
 }
 function mountExtras(){
@@ -3894,15 +3969,17 @@ function mountDeep(page){
   page.querySelectorAll('.stepper:not([data-on])').forEach(mountStepper);
   page.querySelectorAll('.tool:not([data-on])').forEach(el => { el.dataset.on = 1; const T = TOOLS[el.dataset.tool]; if (T) T(el); });
 }
-function deepBlock(id){
+// part: 'explore' = visualizers, tools and the complexity table; 'dive' = the deeper-dive reading; omitted = both.
+function deepBlock(id, part){
   const X = DEEP[id]; if (!X) return '';
   const K = X.kid || {}, cxHead = X.cxHead || ['Operation / algorithm', 'Best', 'Average', 'Worst', 'Extra space', 'Why'];
   const note = t => t ? `<p class="kid-only eli5-note">${t}</p>` : '';
   const kv = Array.isArray(K.viz) ? K.viz : null;
+  if (!part) return deepBlock(id, 'explore') + deepBlock(id, 'dive');
+  if (part === 'dive') return `${note(K.deep)}${(() => { const items = (X.deep || []).map((d, i) => [d, i]).filter(([d]) => !/^Professor's corner/.test(d[0])); return items.length ? `<h2>🧭 Deeper dive</h2><div class="deep">${items.map(([[h, b], i]) => { const e = (KIDDEEP[id] || [])[i]; return `<details class="card deep-item" open><summary><h3>${h}</h3></summary><div class="deep-body">${e ? `<div class="pro-only">${b}</div><div class="kid-only">${e}</div>` : b}</div></details>`; }).join('')}</div>` : ''; })()}`;
   return `${(X.viz || []).map((v, i) => `${note(kv ? kv[i] : i === 0 ? K.viz : '')}<h2>🔬 ${VIZ[v].title}</h2>${VIZ[v].hint ? `<p class="stat-label">${VIZ[v].hint}</p>` : ''}<div class="card"><div class="stepper" data-viz="${v}"></div></div>`).join('')}
   ${note(K.tools)}${(X.tools || []).map(([tid, title, hint]) => `<h2>🧮 ${title}</h2>${hint ? `<p class="stat-label">${hint}</p>` : ''}<div class="card"><div class="tool" data-tool="${tid}"></div></div>`).join('')}
-  ${note(K.cx)}${X.cx ? `<h2>⏱️ Time &amp; space complexity</h2><table class="tbl cx"><tr>${cxHead.map(h => `<th>${h}</th>`).join('')}</tr>${X.cx.map(r => `<tr>${r.map((c, i) => `<td>${i ? c : `<b>${c}</b>`}</td>`).join('')}</tr>`).join('')}</table>${X.cxNote ? `<p class="stat-label">${X.cxNote}</p>` : ''}` : ''}
-  ${note(K.deep)}${(() => { const items = (X.deep || []).map((d, i) => [d, i]).filter(([d]) => !/^Professor's corner/.test(d[0])); return items.length ? `<h2>🧭 Deeper dive</h2><div class="deep">${items.map(([[h, b], i]) => { const e = (KIDDEEP[id] || [])[i]; return `<details class="card deep-item" open><summary><h3>${h}</h3></summary><div class="deep-body">${e ? `<div class="pro-only">${b}</div><div class="kid-only">${e}</div>` : b}</div></details>`; }).join('')}</div>` : ''; })()}`;
+  ${note(K.cx)}${X.cx ? `<h2>⏱️ Time &amp; space complexity</h2><table class="tbl cx"><tr>${cxHead.map(h => `<th>${h}</th>`).join('')}</tr>${X.cx.map(r => `<tr>${r.map((c, i) => `<td>${i ? c : `<b>${c}</b>`}</td>`).join('')}</tr>`).join('')}</table>${X.cxNote ? `<p class="stat-label">${X.cxNote}</p>` : ''}` : ''}`;
 }
 
 // ======================= DEEP DIVES · MIDTERM 1 =======================
@@ -5866,13 +5943,14 @@ DEEP.fib = { deep: [
 // struggling: the problem, the vocabulary, the idea in plain words, a slow
 // worked example, why it works, why it costs what it costs, the usual
 // sticking points, and self-check questions with hidden answers.
-// One source, two places: rendered first in each topic page's Professor's
-// lecture (lecture.js) and at the top of the matching learning-path unit
-// (course-learn-path.js). Content lives in ground-mt12.js, ground-mt34.js
-// and ground-final.js.
+// One source, two places: the Learn tab of each topic page (layout.js, which
+// moves the words and self-checks into the Cornell cue column) and the top of
+// the matching learning-path unit (course-learn-path.js). Content lives in
+// ground-mt12.js, ground-mt34.js and ground-final.js.
 const GROUND = {};
-function groundHTML(id){
-  const g = GROUND[id]; if (!g) return '';
+function groundHTML(id, skip = []){
+  let g = GROUND[id]; if (!g) return '';
+  g = Object.fromEntries(Object.entries(g).filter(([k]) => !skip.includes(k)));
   const sec = (t, b) => b ? `<h4>${t}</h4>${b.replace(/<table>/g, '<table class="tbl">')}` : '';
   const list = (t, xs, f) => xs && xs.length ? `<h4>${t}</h4><ul class="clean gr-list">${xs.map(f).join('')}</ul>` : '';
   return `<div class="ground">
@@ -6900,20 +6978,22 @@ t22: [
 ]
 };
 
-function lectureBlock(id){
+function lectureBlock(id, noGround){
   const X = LECTURE[id] || [];
   const corner = (((DEEP[id] || {}).deep) || []).map((d, i) => [d, i]).filter(([d]) => /^Professor's corner/.test(d[0]));
   const items = [...X.map((d, i) => [d, (KIDLEC[id] || [])[i]]), ...corner.map(([d, i]) => [d, (KIDDEEP[id] || [])[i]])];
-  const ground = groundHTML(id);
+  const ground = noGround ? '' : groundHTML(id);
   if (!items.length && !ground) return '';
   return `<h2>🎓 Professor's lecture</h2><p class="stat-label">Taught the way the course intends — intuition first, textbook grounding, a worked example, then what exams actually test.</p><div class="deep">${ground ? `<details class="card deep-item ground-card" open><summary><h3>Start here: the ground-up explanation</h3></summary><div class="deep-body">${ground}</div></details>` : ''}${items.map(([[h, b], k]) => `<details class="card deep-item"><summary><h3>${h}</h3></summary><div class="deep-body">${k ? `<div class="pro-only">${b}</div><div class="kid-only">${k}</div>` : b}</div></details>`).join('')}</div>`;
 }
 function mountLectureFor(id){
   const pg = document.getElementById('page-' + id); if (!pg || pg.querySelector('.lecture-block')) return;
-  if (!lectureBlock(id)) return;
+  const slot = pg.querySelector('.tp-lec-slot'), body = lectureBlock(id, !!slot);
+  if (!body) return;
   const qa = pg.querySelector('.qa');
-  const html = `<div class="lecture-block">${lectureBlock(id)}</div>`;
-  if (qa){ const h = qa.previousElementSibling; if (h && /^H[1-6]$/.test(h.tagName)) h.insertAdjacentHTML('beforebegin', html); else qa.insertAdjacentHTML('beforebegin', html); }
+  const html = `<div class="lecture-block">${body}</div>`;
+  if (slot) slot.insertAdjacentHTML('afterbegin', html);
+  else if (qa){ const h = qa.previousElementSibling; if (h && /^H[1-6]$/.test(h.tagName)) h.insertAdjacentHTML('beforebegin', html); else qa.insertAdjacentHTML('beforebegin', html); }
   else pg.insertAdjacentHTML('beforeend', html);
 }
 function mountLectures(){ Object.keys(LECTURE).forEach(mountLectureFor); }
@@ -6951,22 +7031,24 @@ function topicPage(t){
   const res = [`<span class="res">📖 <b>Reading:</b> ${t.reading}</span>`, `<span class="res">📝 <b>Lecture notes:</b> ${t.notes ? t.notes.split(', ').map(n => SCHED.notes[n] ? `<a href="${SCHED.notes[n]}" target="_blank" rel="noopener">${n} ↗</a>` : n).join(', ') : 'none for this topic'}</span>`,
     `<span class="res">🎬 <b>Screencasts:</b> ${t.videos.length ? [...new Set(t.videos.map(v => v[1].split(' · ')[0]))].join(', ') : 'none'}</span>`];
   (t.extra || []).forEach(([l, u]) => res.push(`<a class="res link" href="${u}" target="_blank" rel="noopener">🔗 ${l} ↗</a>`));
-  return `<section class="page hidden" id="page-${t.id}">
-  <div class="row" style="gap:8px"><span class="eyebrow" style="color:${t.color};border-color:${t.color}55;background:${t.color}14">${t.when} · Topic ${t.num}</span><a class="eyebrow mt-tag" href="#${g.id}">📝 ${g.final ? 'New topic for the Final Exam' : 'Core concept for ' + g.name}</a></div>
+  return `<section class="page hidden" id="page-${t.id}">${topicShell(t.id, `<div class="row" style="gap:8px"><span class="eyebrow" style="color:${t.color};border-color:${t.color}55;background:${t.color}14">${t.when} · Topic ${t.num}</span><a class="eyebrow mt-tag" href="#${g.id}">📝 ${g.final ? 'New topic for the Final Exam' : 'Core concept for ' + g.name}</a></div>
   <h1>${t.title} <span class="grad">${t.grad}</span></h1>
   <p class="lead">${t.lead}</p>
   <div class="row res-row">${res.join('')}</div>
-  ${t.warn ? `<div class="callout" style="border-color:var(--warn);background:rgba(251,191,36,.08)">⏰ ${t.warn}</div>` : ''}
-  ${learnBlock(t.id)}
-  ${t.html}
-  ${deepBlock(t.id)}
-  <h2>🎬 Screencasts</h2>
-  ${t.videos.length ? `<div class="vgrid">${t.videos.map(v => ytLite(...v)).join('')}</div>` : '<p class="stat-label">No course screencasts for this topic. Use the reading and any extra video below.</p>'}
-  ${(t.mit || []).length ? `<h3>Additional screencasts (MIT 6.046J)</h3><div class="vgrid">${t.mit.map(v => ytLite(...v)).join('')}</div>` : ''}
-  ${t.prereq.length ? `<h2>📚 Prerequisite review</h2><div class="chips">${t.prereq.map(prereqChip).join('')}</div>` : ''}
-  <h2>🧠 Practice this topic</h2>
-  <div class="card qa" data-topic="${t.id}"></div>
-</section>`;
+  ${t.warn ? `<div class="callout" style="border-color:var(--warn);background:rgba(251,191,36,.08)">⏰ ${t.warn}</div>` : ''}`, {
+    notes: t.html,
+    watch: watchHTML(t.videos, t.mit, t.prereq),
+    practice: `<div class="card qa" data-topic="${t.id}"></div>`})}</section>`;
+}
+// A topic page is a header plus named parts; mountTopic (layout.js) turns them into tabs on first visit.
+function topicShell(id, head, parts){
+  parts = {explore: deepBlock(id, 'explore'), dive: deepBlock(id, 'dive'), ...parts};
+  return `<header class="tp-head" style="--tc:${TMETA[id].color}">${head}</header>` + Object.entries(parts).map(([k, v]) => `<div class="tp-src" data-part="${k}">${v || ''}</div>`).join('');
+}
+function watchHTML(videos, mit, prereq){
+  return `<h2>🎬 Screencasts</h2>${videos.length ? `<div class="vgrid">${videos.map(v => ytLite(...v)).join('')}</div>` : '<p class="stat-label">No course screencasts for this topic. Use the reading and any extra video below.</p>'}
+  ${(mit || []).length ? `<h3>Additional screencasts (MIT 6.046J)</h3><div class="vgrid">${mit.map(v => ytLite(...v)).join('')}</div>` : ''}
+  ${prereq.length ? `<h2>📚 Prerequisite review</h2><div class="chips">${prereq.map(prereqChip).join('')}</div>` : ''}`;
 }
 function groupPage(g){
   const ex = g.excluded && TMETA[g.excluded], fin = !!g.final;
@@ -6983,17 +7065,6 @@ function groupPage(g){
 }
 
 const kidNote = t => t ? `<p class="kid-only eli5-note">${t}</p>` : '';
-function learnBlock(id){
-  const L = LEARN[id]; if (!L) return '';
-  const E = L.eli5 || {};
-  return `<div class="learn card"><div class="learn-head"><h2 style="margin:0">🎯 Learn it on purpose</h2><span class="pill">core concepts</span></div>
-  ${kidNote(E.goal)}${L.goal ? `<p class="learn-goal"><b>Goal:</b> ${L.goal}</p>` : ''}
-  <div class="grid g2"><div>${kidNote(E.key)}<h3>🔑 Key ideas to own</h3><ol class="keys">${L.key.map(k => `<li>${k}</li>`).join('')}</ol></div>
-  <div>${kidNote(E.mistakes)}<h3>⚠️ Common mistakes</h3><ul class="clean">${L.mistakes.map(m => `<li>${m}</li>`).join('')}</ul></div></div>
-  ${kidNote(E.prompts)}<h3>🧠 Check yourself <span class="stat-label" style="font-weight:400">· answer out loud or on paper before you peek</span></h3>
-  <div class="prompts">${L.prompts.map(([q, a], i) => `<details class="prompt"><summary><span class="pn">${i + 1}</span>${q}</summary><div class="pa">${a}</div></details>`).join('')}</div>
-  <p class="habit">📌 <b>Study habit:</b> ${L.habit || 'Close the page, write the key ideas from memory, then compare. Re-test yourself tomorrow and again in 3 days.'}</p></div>`;
-}
 function reviewBlock(g){
   const R = REVIEW[g.id]; if (!R) return '';
   const E = R.eli5 || {};
@@ -7027,16 +7098,17 @@ DIAGRAMS.home = () => fig(D.svg(780, 170, D.text(390, 26, 'the semester at a gla
 ELI5.home = {title: 'What is this site?', pts: ['📚 It is a study buddy for ICS 311, the class about <b>algorithms</b> (smart recipes for computers).', '🗂️ The lessons are sorted into piles, one pile for each big test (midterm).', '🎬 Every lesson has notes, pictures, videos, and practice questions.', '🧒 Keep this switch on to see a simple explanation at the top of every page.']};
 
 // ---- course-site links for the Topic 16–17 pages ----
+// The Topic 16–17 pages are hand-written in index.html: split them into the same header + parts shell.
 ['ds','mst','kruskal','prim','fib'].forEach(id => {
   const pg = document.getElementById('page-' + id), lead = pg && pg.querySelector(':scope > p.lead'); if (!lead) return;
-  const n = id === 'ds' || id === 'fib' ? 'Topic 16' : 'Topic 17';
-  lead.insertAdjacentHTML('afterend', `<div class="row res-row"><span class="res">📅 <b>Week 12 · Mon 11/09</b></span><span class="res">📖 <b>Reading:</b> ${id === 'fib' ? 'Fibonacci heaps are not in the CLRS 4e print book (they were Ch. 19 in the 3rd edition)' : 'CLRS 19.1, 19.3 &amp; 21; Lemmas 19.11–19.13, Theorem 19.14'}</span><span class="res">📝 <b>Lecture notes:</b> <a href="${SCHED.notes[n]}" target="_blank" rel="noopener">${n} ↗</a>${n === 'Topic 16' ? ' (skip the linked-list representation: the forest is much better)' : ''}</span><span class="res">🎬 <b>Screencasts:</b> 17A, 17B, 17C</span></div>`);
-  if (id === 'ds') pg.querySelector('.qa').insertAdjacentHTML('beforebegin', '<div class="callout cyan">📌 <b>About the assigned lemmas:</b> in CLRS 4e, Lemmas 19.11–19.13 and Theorem 19.14 (Section 19.4) are the amortized analysis of union by rank with path compression. MAKE-SET costs O(1) amortized (19.11), LINK and FIND-SET cost O(α(n)) amortized (19.12–19.13), so m operations take O(m α(n)) (Theorem 19.14). The course notes say you only need the result, not the proof.</div>');
-  if (id === 'mst') pg.querySelector('.qa').insertAdjacentHTML('beforebegin', `<h2>🎬 Additional screencast</h2><div class="vgrid">${ytLite('FPEMBWg_WlY', 'MIT Lecture 16 (from 23:26)', 1406)}</div><h2>📚 Prerequisite review</h2><div class="chips">${['ICS 241 Ch 11.4: Spanning Trees', 'ICS 241 Ch 11.5: Minimum Spanning Trees'].map(prereqChip).join('')}</div>`);
+  const n = id === 'ds' || id === 'fib' ? 'Topic 16' : 'Topic 17', kids = [...pg.children], qa = pg.querySelector(':scope > .qa');
+  const head = kids.slice(0, kids.indexOf(lead) + 1).map(el => el.outerHTML).join('') + `<div class="row res-row"><span class="res">📅 <b>Week 12 · Mon 11/09</b></span><span class="res">📖 <b>Reading:</b> ${id === 'fib' ? 'Fibonacci heaps are not in the CLRS 4e print book (they were Ch. 19 in the 3rd edition)' : 'CLRS 19.1, 19.3 &amp; 21; Lemmas 19.11–19.13, Theorem 19.14'}</span><span class="res">📝 <b>Lecture notes:</b> <a href="${SCHED.notes[n]}" target="_blank" rel="noopener">${n} ↗</a>${n === 'Topic 16' ? ' (skip the linked-list representation: the forest is much better)' : ''}</span><span class="res">🎬 <b>Screencasts:</b> 17A, 17B, 17C</span></div>`;
+  const notes = kids.slice(kids.indexOf(lead) + 1).filter(el => el !== qa).map(el => el.outerHTML).join('') +
+    (id === 'ds' ? '<div class="callout cyan">📌 <b>About the assigned lemmas:</b> in CLRS 4e, Lemmas 19.11–19.13 and Theorem 19.14 (Section 19.4) are the amortized analysis of union by rank with path compression. MAKE-SET costs O(1) amortized (19.11), LINK and FIND-SET cost O(α(n)) amortized (19.12–19.13), so m operations take O(m α(n)) (Theorem 19.14). The course notes say you only need the result, not the proof.</div>' : '');
+  pg.innerHTML = topicShell(id, head, {notes,
+    watch: watchHTML(EXIST_VIDS[id] || [], [], id === 'mst' ? ['ICS 241 Ch 11.4: Spanning Trees', 'ICS 241 Ch 11.5: Minimum Spanning Trees'] : []),
+    practice: qa ? qa.outerHTML : ''});
 });
-
-['ds','mst','kruskal','prim','fib'].forEach(id => { const pg = document.getElementById('page-' + id), rr = pg && pg.querySelector(':scope > .res-row'); if (rr) rr.insertAdjacentHTML('afterend', learnBlock(id)); });
-['ds','mst','kruskal','prim','fib'].forEach(id => { const pg = document.getElementById('page-' + id), qa = pg && pg.querySelector('.qa'); if (qa && DEEP[id]) qa.insertAdjacentHTML('beforebegin', deepBlock(id)); });
 // ---- render pages & nav ----
 document.getElementById('page-videos').insertAdjacentHTML('beforebegin', GROUPS.map(g => groupPage(g) + g.topics.filter(id => COURSE.some(t => t.id === id)).map(id => topicPage(TMETA[id])).join('')).join(''));
 const YEAR = 2026;
@@ -10274,6 +10346,465 @@ GROUPS.filter(g => LEARN_PATHS[g.id]).forEach(g => {
   mountLearnPath(g, LEARN_PATHS[g.id]);
 });
 
+// ======================= TOPIC PAGE LAYOUT: STUDY-HUB TABS + CORNELL NOTES =======================
+// topicShell (course.js) renders a header plus hidden .tp-src parts. On first visit mountTopic turns
+// them into tabs. Learn and Notes use a Cornell layout: a cue column (terms, questions, outline) on
+// the left, the notes on the right, and a summary strip underneath.
+const TP_TABS = [
+  ['learn', '🌱', 'Learn', 'Start from zero'],
+  ['notes', '📝', 'Notes', 'Course notes'],
+  ['lecture', '🎓', 'Lecture', "Professor's lecture"],
+  ['explore', '🔬', 'Explore', 'Step-throughs and tools'],
+  ['watch', '🎬', 'Watch', 'Screencasts'],
+  ['practice', '🧠', 'Practice', 'Test yourself'],
+  ['all', '📜', 'Everything', 'Every section on one page']
+];
+const tpSeen = (() => { try { return JSON.parse(localStorage.getItem('ics311-tp-seen') || '{}'); } catch (e) { return {}; } })();
+const tpSaveSeen = () => { try { localStorage.setItem('ics311-tp-seen', JSON.stringify(tpSeen)); } catch (e) {} };
+const tpLast = {};
+
+const cornell = (cue, main, sum) => `<div class="cornell"><aside class="cn-cue" aria-label="Cues and questions">${cue}</aside><div class="cn-main">${main}</div>${sum ? `<section class="cn-sum" aria-label="Summary"><h3 class="cn-sum-h">📌 Summary</h3>${sum}</section>` : ''}</div>`;
+const cnQs = (title, qs, cls) => qs && qs.length ? `<h4>${title}</h4>${qs.map(([q, a]) => `<details class="${cls}"><summary>${q}</summary><div>${a}</div></details>`).join('')}` : '';
+
+function learnPanel(id){
+  const G = GROUND[id] || {}, L = LEARN[id] || {}, E = L.eli5 || {};
+  const cue = (G.words && G.words.length ? `<h4>🔤 Key terms</h4><p class="cn-tip">Say what each one means, then tap to check.</p>${G.words.map(([w, d]) => `<details class="cn-term"><summary>${w}</summary><div>${d}</div></details>`).join('')}` : '') +
+    cnQs('❓ Check yourself', G.check, 'cn-q');
+  const main = (L.goal ? `${kidNote(E.goal)}<p class="learn-goal"><b>🎯 Goal:</b> ${L.goal}</p>` : '') + groundHTML(id, ['words', 'check']);
+  const sum = L.key ? `<div class="grid g2"><div>${kidNote(E.key)}<h4>🔑 Key ideas to own</h4><ol class="keys">${L.key.map(k => `<li>${k}</li>`).join('')}</ol></div>
+    <div>${kidNote(E.mistakes)}<h4>⚠️ Common mistakes</h4><ul class="clean">${(L.mistakes || []).map(m => `<li>${m}</li>`).join('')}</ul></div></div>
+    <p class="habit">📌 <b>Study habit:</b> ${L.habit || 'Close the page, write the key ideas from memory, then compare. Re-test yourself tomorrow and again in 3 days.'}</p>` : '';
+  return cornell(cue, main, sum);
+}
+function notesPanel(id, src, lead){
+  const L = LEARN[id] || {}, E = L.eli5 || {}, base = (typeof BASE_EXAMPLES !== 'undefined' && BASE_EXAMPLES[id]) || '';
+  const sum = `${lead ? `<p><b>In one breath:</b> ${lead}</p>` : ''}${base ? `<p><b>Base example:</b> ${base}</p>` : ''}<p class="stat-label">Cover the notes, answer the recall questions from the cues, then check yourself in <b>Practice</b>.</p>`;
+  const wrap = document.createElement('div');
+  wrap.innerHTML = cornell(`<h4>🧭 On this page</h4><ol class="cn-outline"></ol>${kidNote(E.prompts)}${cnQs('❓ Recall questions', L.prompts, 'cn-q')}`, '', sum);
+  const main = wrap.querySelector('.cn-main');
+  while (src.firstChild) main.appendChild(src.firstChild);
+  let hs = [...main.querySelectorAll('h2')];
+  if (hs.length < 2) hs = [...main.querySelectorAll('h2, h3')].filter(h => !h.closest('.card'));
+  const ol = wrap.querySelector('.cn-outline');
+  if (hs.length) hs.forEach((h, i) => { h.id = h.id || `${id}-sec${i}`; ol.insertAdjacentHTML('beforeend', `<li><a href="#${id}/notes" data-jump="${h.id}">${h.textContent.replace(/^\P{L}+/u, '')}</a></li>`); });
+  else ol.previousElementSibling.remove(), ol.remove();
+  return wrap.firstChild;
+}
+
+function mountTopic(pg, want){
+  if (!pg || !pg.querySelector(':scope > .tp-head')) return;
+  const id = pg.id.slice(5);
+  if (!pg.dataset.tp){
+    pg.dataset.tp = 1;
+    const src = k => pg.querySelector(`:scope > .tp-src[data-part="${k}"]`), has = el => el && el.textContent.trim() || (el && el.querySelector('.stepper,.tool,.qa,.video,table,img'));
+    const lead = (pg.querySelector('.tp-head .lead') || {}).innerHTML || '';
+    const body = {
+      learn: GROUND[id] || LEARN[id] ? learnPanel(id) : null,
+      notes: has(src('notes')) ? notesPanel(id, src('notes'), lead) : null,
+      lecture: lectureBlock(id, true) || has(src('dive')) ? src('dive') : null,
+      explore: has(src('explore')) ? src('explore') : null,
+      watch: src('watch'), practice: src('practice')
+    };
+    const tabs = TP_TABS.filter(([k]) => k === 'all' || body[k]);
+    const real = tabs.filter(([k]) => k !== 'all');
+    pg.insertAdjacentHTML('beforeend', `<div class="tp-bar tts-skip"><div class="tp-tabs" role="tablist" aria-label="Topic sections">${tabs.map(([k, ic, l, d]) => `<button class="tp-tab" role="tab" id="tp-${id}-t-${k}" data-tab="${k}" aria-controls="tp-${id}-${k}" title="${d}"><span class="ic">${ic}</span>${l}<span class="ck" aria-hidden="true"></span></button>`).join('')}</div>
+      <div class="tp-tools"><span class="tp-prog pill"></span><button class="btn sm primary tts-go" title="Read the open section aloud, word by word">🔊 Listen</button></div></div><div class="tp-panels"></div>`);
+    const panels = pg.querySelector('.tp-panels');
+    real.forEach(([k, ic, l, d], i) => {
+      const p = document.createElement('div');
+      p.className = 'tp-panel'; p.dataset.tab = k; p.id = `tp-${id}-${k}`; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', `tp-${id}-t-${k}`); p.hidden = true;
+      p.innerHTML = `<h2 class="tp-ptitle">${ic} ${l} <span class="stat-label">· ${d}</span></h2>`;
+      if (k === 'lecture') p.insertAdjacentHTML('beforeend', '<div class="tp-lec-slot"></div>');
+      const b = body[k];
+      if (typeof b === 'string') p.insertAdjacentHTML('beforeend', b);
+      else if (b && b.classList.contains('tp-src')) while (b.firstChild) p.appendChild(b.firstChild);
+      else if (b) p.appendChild(b);
+      const nx = real[i + 1];
+      p.insertAdjacentHTML('beforeend', `<div class="tp-next tts-skip">${i ? `<button class="btn sm ghost" data-go="${real[i - 1][0]}">← ${real[i - 1][1]} ${real[i - 1][2]}</button>` : '<span></span>'}${nx ? `<button class="btn primary" data-go="${nx[0]}">Next: ${nx[1]} ${nx[2]} →</button>` : '<a class="btn primary" href="#practice">🎯 Practice Arena →</a>'}</div>`);
+      panels.appendChild(p);
+    });
+    pg.querySelectorAll(':scope > .tp-src').forEach(el => el.remove());
+    const bar = pg.querySelector('.tp-tabs');
+    bar.addEventListener('click', e => { const b = e.target.closest('.tp-tab'); if (b) tpShow(pg, b.dataset.tab, true); });
+    bar.addEventListener('keydown', e => {
+      const bs = [...bar.querySelectorAll('.tp-tab')], i = bs.indexOf(document.activeElement), d = {ArrowRight: 1, ArrowLeft: -1}[e.key];
+      if (i < 0 || !d) return; e.preventDefault(); const b = bs[(i + d + bs.length) % bs.length]; b.focus(); tpShow(pg, b.dataset.tab, true);
+    });
+    pg.addEventListener('click', e => {
+      const g = e.target.closest('[data-go]'); if (g){ tpShow(pg, g.dataset.go, true); return; }
+      const j = e.target.closest('[data-jump]'); if (j){ e.preventDefault(); const h = document.getElementById(j.dataset.jump); h && h.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+    });
+    pg.querySelector('.tts-go').addEventListener('click', () => TTS.start());
+  }
+  const ok = k => pg.querySelector(`.tp-tab[data-tab="${k}"]`);
+  tpShow(pg, ok(want) ? want : ok(tpLast[id]) ? tpLast[id] : 'learn');
+}
+function tpShow(pg, tab, user){
+  const id = pg.id.slice(5);
+  pg.classList.toggle('tp-all', tab === 'all');
+  pg.querySelectorAll('.tp-tab').forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+  pg.querySelectorAll('.tp-panel').forEach(p => p.hidden = tab !== 'all' && p.dataset.tab !== tab);
+  tpLast[id] = tab;
+  if (tab !== 'all'){ (tpSeen[id] = tpSeen[id] || {})[tab] = 1; tpSaveSeen(); }
+  const seen = tpSeen[id] || {}, tabs = [...pg.querySelectorAll('.tp-tab')].filter(b => b.dataset.tab !== 'all');
+  tabs.forEach(b => { b.classList.toggle('seen', !!seen[b.dataset.tab]); b.querySelector('.ck').textContent = seen[b.dataset.tab] ? '✓' : ''; });
+  const n = tabs.filter(b => seen[b.dataset.tab]).length;
+  pg.querySelector('.tp-prog').textContent = n === tabs.length ? '✅ All sections visited' : `${n}/${tabs.length} sections visited`;
+  if (!user) return;
+  TTS.stop();
+  history.replaceState(null, '', `#${id}${tab === 'learn' ? '' : '/' + tab}`);
+  const top = pg.querySelector('.tp-panels').getBoundingClientRect().top - pg.querySelector('.tp-bar').offsetHeight - 8;
+  if (top < 0) window.scrollBy({top, behavior: 'smooth'});
+}
+
+// ======================= READ ALOUD (TTS) =======================
+// Reads the visible content (the open topic tab, or the current page) word for word and highlights
+// each word as it is spoken. Every engine is free, needs no account or key, and keeps the text on
+// the student's device:
+//  - piper (default, "Natural voice"): Piper VITS (MIT) via vits-web (MIT) with the en_US LJ Speech
+//    voice, trained on the public-domain LJ Speech recordings. ~64 MB once; ~2.5x faster than real time.
+//  - kokoro ("Studio voice"): Kokoro-82M (Apache-2.0 weights, trained only on public-domain and
+//    permissively licensed audio) via kokoro-js (Apache-2.0). More lifelike but CPU-heavy: about 2x
+//    slower than real time per worker. ~90 MB once.
+//  - web: the browser's built-in speechSynthesis voices. Instant, and the fallback if a model fails.
+// Downloads come from jsDelivr and Hugging Face and are cached by the browser for next time.
+const TTS = (() => {
+  const KOKORO_JS = 'https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js', KOKORO_MODEL = 'onnx-community/Kokoro-82M-v1.0-ONNX';
+  const PIPER_JS = 'https://cdn.jsdelivr.net/npm/@diffusionstudio/vits-web@1.0.3/+esm', PIPER_VOICE = 'en_US-ljspeech-medium';
+  const KVOICES = [['af_heart', 'Heart · US female (best)'], ['af_bella', 'Bella · US female'], ['af_nicole', 'Nicole · US female, soft'], ['af_sarah', 'Sarah · US female'], ['am_michael', 'Michael · US male'],
+    ['am_fenrir', 'Fenrir · US male'], ['am_puck', 'Puck · US male'], ['bf_emma', 'Emma · UK female'], ['bm_george', 'George · UK male'], ['bm_fable', 'Fable · UK male']];
+  const NAMES = {piper: 'Natural voice', kokoro: 'Studio voice', web: 'Browser voice'}, SIZE = {piper: 'about 64 MB', kokoro: 'about 90 MB'};
+  const get = k => { try { return localStorage.getItem('ics311-tts-' + k) || ''; } catch (e) { return ''; } };
+  const put = (k, v) => { try { v ? localStorage.setItem('ics311-tts-' + k, v) : localStorage.removeItem('ics311-tts-' + k); } catch (e) {} };
+  const cfg = {kvoice: get('kvoice') || 'af_heart', engine: get('engine') || 'piper', bvoice: get('bvoice'), rate: +get('rate') || 1};
+  if (!NAMES[cfg.engine]) cfg.engine = cfg.engine === 'browser' ? 'web' : 'piper';
+  const WEB = 'speechSynthesis' in window, HL = !!(window.CSS && CSS.highlights && window.Highlight), CAN_N = !!(window.Worker && window.WebAssembly);
+  const down = {piper: '', kokoro: ''};   // why an engine was switched off for this session
+  const engine = () => { let e = cfg.engine; if (e === 'kokoro' && (!CAN_N || down.kokoro)) e = 'piper'; if (e === 'piper' && (!CAN_N || down.piper)) e = 'web'; return e; };
+
+  // ---------- 1. collect the words that are on screen ----------
+  const SKIP = 'script,style,svg,button,select,input,textarea,iframe,canvas,noscript,.video,.tts-skip';
+  const shown = el => {
+    if (el.checkVisibility ? !el.checkVisibility() : !el.getClientRects().length) return false;
+    for (let d = el.parentElement && el.parentElement.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')){
+      const s = d.querySelector(':scope > summary');
+      if (!d.open && !(s && s.contains(el))) return false;
+    }
+    return true;
+  };
+  const blockOf = (n, root, memo) => {
+    for (let el = n.parentElement; el && el !== root; el = el.parentElement){
+      if (!memo.has(el)) memo.set(el, !getComputedStyle(el).display.startsWith('inline'));
+      if (memo.get(el)) return el;
+    }
+    return root;
+  };
+  function collect(root){
+    const blocks = [], memo = new Map(); let cur = null, last = null;
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {acceptNode: n => n.nodeType === 1
+      ? (n.matches(SKIP) || !shown(n) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP)
+      : (/\S/.test(n.data) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP)});
+    for (let n; (n = tw.nextNode());){
+      const b = blockOf(n, root, memo);
+      if (!cur || cur.el !== b){ blocks.push(cur = {el: b, words: [], pre: !!b.closest('pre')}); last = null; }
+      const re = /\S+/g, d = n.data; let m, end = 0;
+      while ((m = re.exec(d))){
+        const gap = m.index ? d.slice(end, m.index) : last ? last.data.match(/\s*$/)[0] : ' ';
+        cur.words.push({node: n, s: m.index, e: m.index + m[0].length, raw: m[0], glue: !gap && cur.words.length > 0, brk: cur.pre && gap.includes('\n')});
+        end = m.index + m[0].length;
+      }
+      last = n;
+    }
+    // Cornell layouts: read the notes and summary first, then the cue column's prompts.
+    const out = blocks.filter(b => b.words.length), cue = b => b.el.closest('.cn-cue');
+    root.querySelectorAll('.cornell').forEach(cn => {
+      const cues = out.filter(b => cn.contains(b.el) && cue(b)); if (!cues.length) return;
+      out.splice(0, out.length, ...out.filter(b => !cues.includes(b)));
+      let at = -1; out.forEach((b, i) => { if (cn.contains(b.el)) at = i; });
+      out.splice(at + 1, 0, ...cues);
+    });
+    return out;
+  }
+
+  // ---------- 2. turn symbols into words a voice can say ----------
+  const SAY = {'Θ': ' theta ', 'θ': ' theta ', 'Ω': ' omega ', 'ω': ' omega ', 'α': ' alpha ', 'β': ' beta ', 'δ': ' delta ', 'Δ': ' delta ', 'φ': ' phi ', 'π': ' pi ', 'λ': ' lambda ', 'ε': ' epsilon ',
+    'Σ': ' sum ', '∑': ' sum ', '√': ' square root of ', '∞': ' infinity ', '≤': ' at most ', '≥': ' at least ', '≠': ' not equal to ', '≈': ' approximately ', '→': ' to ', '←': ' gets ', '⇒': ' implies ',
+    '⇝': ' reaches ', '∈': ' in ', '∉': ' not in ', '∪': ' union ', '∩': ' intersect ', '∅': ' empty set ', '×': ' times ', '·': ' times ', '−': ' minus ', '–': ' to ', '—': ', ', '…': '... ',
+    '⌊': ' floor of ', '⌈': ' ceiling of ', '²': ' squared ', '³': ' cubed ', 'ⁿ': ' to the n ', 'ᵀ': ' transpose ', '′': ' prime ', '=': ' equals ', '<': ' less than ', '>': ' greater than ', '+': ' plus ', '^': ' to the ', '_': ' sub '};
+  '₀₁₂₃₄₅₆₇₈₉'.split('').forEach((c, i) => SAY[c] = String(i));
+  const SYM = new RegExp('[' + Object.keys(SAY).join('').replace(/[\]\\^-]/g, '\\$&') + '⌋⌉✓✗↗⟨⟩∎|•]', 'g');
+  const say = raw => /^[·|—–•]$/.test(raw) ? ',' : raw.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, '').replace(SYM, c => SAY[c] || ' ').replace(/\s+/g, ' ').trim();
+
+  // ---------- 3. group words into requests ----------
+  function chunkify(blocks, from, eng){
+    const out = []; let c = null;
+    const lim = () => eng === 'kokoro' ? (out.length > 1 ? 200 : 90) : eng === 'piper' ? (out.length > 1 ? 320 : 140) : 240;
+    const open = () => out.push(c = {text: '', words: [], starts: []});
+    for (let bi = from; bi < blocks.length; bi++){
+      if (!c || c.text.length >= lim()) open();
+      blocks[bi].words.forEach(w => {
+        const sp = say(w.raw); if (!sp) return;
+        if (c.text.length > lim() * 2.5 || (c.text.length > lim() * 1.5 && /[.;:!?,]$/.test(c.text))) open();
+        c.text += !c.text ? '' : w.brk ? '. ' : w.glue ? '' : ' ';
+        c.words.push({...w, bi}); c.starts.push(c.text.length); c.text += sp;
+      });
+      if (c.text && !/[.!?:;,]$/.test(c.text)) c.text += '.';
+    }
+    return out.filter(x => x.words.length);
+  }
+  const firstAfter = (a, t) => { let lo = 0, hi = a.length; while (lo < hi){ const m = (lo + hi) >> 1; if (a[m] <= t) lo = m + 1; else hi = m; } return lo; };
+
+  // ---------- 4. play ----------
+  let root = null, blocks = [], chunks = [], gen = 0, state = 'idle', ctx = null, src = null, raf = 0, wake = null, curBi = -1, lastW = null, userScroll = 0, eng = 'web';
+  // The neural voices run in module workers so synthesis never freezes the page. Each worker handles
+  // its requests one at a time; 'cancel' makes it skip anything queued before the reader jumped.
+  // Piper's speed setting is applied by a pitch-preserving time stretch (WSOLA); Kokoro has its own.
+  // Kokoro is CPU-bound (single-threaded WASM on GitHub Pages), so on bigger machines a few Kokoro
+  // workers synthesise the next sentences in parallel once the first one has cached the model.
+  // (Kokoro's WebGPU builds were tried: 163–326 MB, and they produced corrupt audio in Chrome.)
+  const WORKER = `let kok, pip, cur = 0, q = Promise.resolve();
+const progress = files => p => { if (!p.total) return; files[p.file || p.url] = [p.loaded, p.total];
+  const v = Object.values(files); postMessage({type: 'progress', pct: 100 * v.reduce((s, x) => s + x[0], 0) / v.reduce((s, x) => s + x[1], 0)}); };
+const loadKokoro = async () => {
+  if (kok) return kok;
+  const {KokoroTTS} = await import(${JSON.stringify(KOKORO_JS)}), on = progress({});
+  kok = await KokoroTTS.from_pretrained(${JSON.stringify(KOKORO_MODEL)}, {dtype: 'q8', device: 'wasm', progress_callback: p => p.status === 'progress' && on(p)});
+  postMessage({type: 'ready'}); return kok;
+};
+const loadPiper = async () => {
+  if (pip) return pip;
+  const lib = await import(${JSON.stringify(PIPER_JS)});
+  if (!(await lib.stored()).includes(${JSON.stringify(PIPER_VOICE)})) await lib.download(${JSON.stringify(PIPER_VOICE)}, progress({}));
+  pip = lib; postMessage({type: 'ready'}); return pip;
+};
+const stretch = (x, rate) => {
+  const N = 1024, H = 512, tol = 256, win = new Float32Array(N), y = new Float32Array(Math.ceil(x.length / rate) + N);
+  for (let i = 0; i < N; i++) win[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / N);
+  let nat = 0, out = 0;
+  for (let k = 0; ; k++, out += H){
+    const c = Math.round(k * H * rate); if (c + N + tol >= x.length || out + N > y.length) break;
+    let best = 0;
+    if (k){ let bc = -Infinity; for (let d = -tol; d <= tol; d += 4){ const s = c + d; if (s < 0) continue; let v = 0; for (let i = 0; i < N / 2; i += 4) v += x[s + i] * x[nat + i]; if (v > bc){ bc = v; best = d; } } }
+    const s = Math.max(0, c + best);
+    for (let i = 0; i < N; i++) y[out + i] += x[s + i] * win[i];
+    nat = s + H;
+  }
+  return y.slice(0, out + N);
+};
+const speak = async m => {
+  if (m.engine === 'kokoro'){ const a = await (await loadKokoro()).generate(m.text, {voice: m.voice, speed: m.speed}); return [a.audio.slice(), a.sampling_rate]; }
+  const buf = await (await (await loadPiper()).predict({text: m.text, voiceId: ${JSON.stringify(PIPER_VOICE)}})).arrayBuffer(), dv = new DataView(buf), n = (buf.byteLength - 44) >> 1;
+  let pcm = new Float32Array(n); for (let i = 0; i < n; i++) pcm[i] = dv.getInt16(44 + 2 * i, true) / 32768;
+  if (Math.abs(m.speed - 1) > 0.01) pcm = stretch(pcm, m.speed);
+  return [pcm, dv.getUint32(24, true)];
+};
+onmessage = ({data: m}) => {
+  if (m.type === 'cancel'){ cur = m.gen; return; }
+  if (m.type === 'warm'){ q = q.then(() => (m.engine === 'kokoro' ? loadKokoro() : loadPiper()).catch(e => postMessage({type: 'error', message: String((e && e.message) || e)}))); return; }
+  q = q.then(async () => {
+    if (m.gen < cur) return postMessage({type: 'skipped', id: m.id});
+    try { const t0 = performance.now(), [pcm, sr] = await speak(m); postMessage({type: 'audio', id: m.id, pcm, sr, ms: performance.now() - t0}, [pcm.buffer]); }
+    catch (e){ postMessage({type: 'error', id: m.id, message: String((e && e.message) || e)}); }
+  });
+};`;
+  const WURL = URL.createObjectURL(new Blob([WORKER], {type: 'text/javascript'}));
+  const POOL = {piper: 1, kokoro: Math.max(1, Math.min(3, Math.floor((navigator.hardwareConcurrency || 4) / 4), (navigator.deviceMemory || 8) >= 8 ? 3 : 1))};
+  const pools = {piper: [], kokoro: []}, ready = {piper: false, kokoro: false}, pend = new Map(), cache = new Map(), speed = [];
+  let wid = 0, slowWarned = false;
+  function spawn(e){
+    const o = {e, w: new Worker(WURL, {type: 'module'}), busy: 0, ready: false};
+    o.w.onmessage = ({data: m}) => {
+      if (m.type === 'progress'){ if (!ready[e] && state !== 'idle' && eng === e) status(m.pct < 100 ? `Downloading the ${NAMES[e].toLowerCase()}: ${Math.floor(m.pct)}% (one time, ${SIZE[e]})` : `Preparing the ${NAMES[e].toLowerCase()}…`); return; }
+      if (m.type === 'ready'){ o.ready = true; if (!ready[e]){ ready[e] = true; while (pools[e].length < POOL[e]) spawn(e).w.postMessage({type: 'warm', engine: e}); } return; }
+      const p = pend.get(m.id); if (!p) return; pend.delete(m.id); o.busy--;
+      if (m.type !== 'audio') return p.rej(Object.assign(new Error(m.type === 'skipped' ? 'skipped' : m.message), {skipped: m.type === 'skipped'}));
+      const dur = m.pcm.length / m.sr;
+      if (e === 'kokoro'){
+        speed.push(m.ms / 1000 / dur);
+        if (!slowWarned && speed.length >= 4 && speed.slice(-4).reduce((a, b) => a + b, 0) / 4 / pools.kokoro.filter(x => x.ready).length > 1.3){
+          slowWarned = true; toast('The studio voice is too slow on this device to read without pauses. For smooth reading, choose the natural voice in ⚙.');
+        }
+      }
+      p.res({pcm: m.pcm, sr: m.sr, dur});
+    };
+    o.w.onerror = ev => {
+      ev.preventDefault(); pools[e] = pools[e].filter(x => x !== o);
+      const err = new Error(ev.message || 'the voice worker could not start');
+      pend.forEach((p, id) => { if (p.o === o){ pend.delete(id); p.rej(err); } });
+    };
+    pools[e].push(o); return o;
+  }
+  const pick = e => { const P = pools[e], r = P.filter(o => o.ready); return (r.length ? r : P.length ? P : [spawn(e)]).reduce((a, b) => a.busy <= b.busy ? a : b); };
+  const nKey = c => [eng, eng === 'kokoro' ? cfg.kvoice : '', cfg.rate, c.text].join('|');
+  function nSpeech(c){
+    const k = nKey(c), e = eng; let x = cache.get(k);
+    if (!x){
+      x = {done: false};
+      x.p = new Promise((res, rej) => { const id = ++wid, o = pick(e); o.busy++; pend.set(id, {res, rej, o}); o.w.postMessage({type: 'speak', engine: e, id, gen, text: c.text, voice: cfg.kvoice, speed: cfg.rate}); })
+        .then(r => { x.done = true; return r; }, err => { if (cache.get(k) === x) cache.delete(k); throw err; });
+      cache.set(k, x);
+    }
+    return x.p;
+  }
+  // Neither model reports word timings, so spread each chunk's duration over its words by spoken
+  // length, with extra weight for the pauses at commas and full stops.
+  function kTimes(c, dur){
+    const w = c.starts.map((s, j) => { const t = c.text.slice(s, c.starts[j + 1] ?? c.text.length); return t.length + (/[.!?:]\s*$/.test(t) ? 7 : /[,;]\s*$/.test(t) ? 3 : 0); });
+    const total = w.reduce((a, b) => a + b, 0) || 1, lead = Math.min(0.15, dur * 0.05); let acc = 0;
+    return w.map(x => { const t = lead + (dur - lead) * acc / total; acc += x; return t; });
+  }
+  // Web Audio, not an <audio> element: the context is unlocked once inside the click that starts
+  // reading, so later chunks can play after the (asynchronous) synthesis without autoplay blocks.
+  const unlock = () => { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state !== 'running') ctx.resume(); };
+  async function playN(c, i, my){
+    if (!(cache.get(nKey(c)) || {}).done) status(ready[eng] ? 'Generating speech…' : `Loading the ${NAMES[eng].toLowerCase()}…`);
+    const r = await nSpeech(c);
+    for (let d = 1; d <= POOL[eng] + 1; d++) if (chunks[i + d]) nSpeech(chunks[i + d]).catch(() => {});
+    if (my !== gen) return;
+    const times = kTimes(c, r.dur), buf = ctx.createBuffer(1, r.pcm.length, r.sr);
+    buf.copyToChannel(r.pcm, 0);
+    src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
+    status();
+    await new Promise(res => {
+      const t0 = ctx.currentTime + 0.03;
+      wake = res; src.onended = res;
+      const tick = () => { if (my !== gen) return; const j = firstAfter(times, ctx.currentTime - t0 + 0.04) - 1; if (j >= 0) mark(c, j); raf = requestAnimationFrame(tick); };
+      src.start(t0); raf = requestAnimationFrame(tick);
+    });
+    cancelAnimationFrame(raf);
+  }
+  // Rank the browser's English voices by how natural they usually sound: Edge's "Natural" neural
+  // voices, then Apple's Premium/Enhanced ones, then Google's, then whatever the OS has.
+  const vScore = v => !/^en/i.test(v.lang) ? -1 : (/natural/i.test(v.name) ? 40 : /premium|enhanced|neural/i.test(v.name) ? 30 : /google/i.test(v.name) ? 15 : /online/i.test(v.name) ? 10 : 0) + (/^en[-_]US/i.test(v.lang) ? 3 : 0) + (v.default ? 1 : 0);
+  const webVoices = () => speechSynthesis.getVoices().filter(v => vScore(v) >= 0).sort((a, b) => vScore(b) - vScore(a));
+  const webVoice = () => { const vs = webVoices(); return vs.find(v => v.voiceURI === cfg.bvoice) || vs[0]; };
+  function playWeb(c, my){
+    return new Promise(res => {
+      wake = res;
+      const u = new SpeechSynthesisUtterance(c.text), v = webVoice();
+      u.rate = cfg.rate; if (v){ u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+      // Some voices (e.g. Chrome's online Google voices) never report word boundaries; until one
+      // arrives, move the highlight on an estimated timeline (~14.5 characters per second).
+      let bounds = false, t0 = 0;
+      const est = kTimes(c, c.text.length / (14.5 * cfg.rate));
+      const tick = () => { if (my !== gen || bounds) return; if (t0){ const j = firstAfter(est, (performance.now() - t0) / 1000) - 1; if (j >= 0) mark(c, j); } raf = requestAnimationFrame(tick); };
+      u.onstart = () => { t0 = performance.now(); };
+      u.onboundary = e => { if (my !== gen || (e.name && e.name !== 'word')) return; bounds = true; const j = firstAfter(c.starts, e.charIndex) - 1; if (j >= 0) mark(c, j); };
+      u.onend = u.onerror = () => { cancelAnimationFrame(raf); res(); };
+      mark(c, 0); raf = requestAnimationFrame(tick);
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    });
+  }
+  async function run(my){
+    for (let i = 0; i < chunks.length; i++){
+      if (my !== gen) return;
+      try { await (eng === 'web' ? playWeb(chunks[i], my) : playN(chunks[i], i, my)); }
+      catch (e){
+        if (my !== gen || e.skipped) return;
+        if (eng !== 'web'){
+          const was = eng; down[was] = `The ${NAMES[was].toLowerCase()} could not load (${e.message})`;
+          const next = engine(); toast(`⚠️ ${down[was]}. Switching to the ${NAMES[next].toLowerCase()}.`);
+          if (next !== 'web' || WEB) return begin(chunks[i].words[0].bi);
+        }
+        toast('⚠️ Read aloud stopped: ' + e.message); return stop();
+      }
+    }
+    if (my === gen) stop();
+  }
+  function begin(bi){
+    halt(); const my = ++gen; eng = engine();
+    [...pools.piper, ...pools.kokoro].forEach(o => o.w.postMessage({type: 'cancel', gen: my})); cache.forEach((e, k) => { if (!e.done) cache.delete(k); });
+    if (eng === 'web' && !WEB){ toast('This browser has no built-in voice and the neural voices could not load.'); return stop(); }
+    if (eng !== 'web') unlock();
+    curBi = -1; lastW = null; chunks = chunkify(blocks, Math.max(0, Math.min(bi, blocks.length - 1)), eng);
+    setState('playing'); run(my);
+  }
+  function halt(){
+    gen++; cancelAnimationFrame(raf);
+    if (src){ src.onended = null; try { src.stop(); } catch (e) {} src = null; }
+    if (WEB) speechSynthesis.cancel();
+    if (wake){ const w = wake; wake = null; w(); }
+  }
+
+  // ---------- 5. highlight and follow ----------
+  function mark(c, j){
+    const w = c.words[j]; if (!w || w === lastW) return; lastW = w;
+    if (w.bi !== curBi){ curBi = w.bi; document.querySelectorAll('.tts-cur').forEach(x => x.classList.remove('tts-cur')); blocks[w.bi].el.classList.add('tts-cur'); status(); }
+    let target = blocks[w.bi].el;
+    if (HL) try { const r = document.createRange(); r.setStart(w.node, w.s); r.setEnd(w.node, w.e); CSS.highlights.set('tts-word', new Highlight(r)); target = r; } catch (e) {}
+    if (Date.now() - userScroll < 4000) return;
+    const b = target.getBoundingClientRect();
+    if (b.top < 90 || b.bottom > innerHeight - 110) window.scrollBy({top: b.top - innerHeight * 0.35, behavior: 'smooth'});
+  }
+  const unmark = () => { document.querySelectorAll('.tts-cur').forEach(x => x.classList.remove('tts-cur')); if (HL) CSS.highlights.delete('tts-word'); };
+  ['wheel', 'touchmove'].forEach(t => addEventListener(t, () => userScroll = Date.now(), {passive: true}));
+  addEventListener('keydown', e => { if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key) && !e.target.closest('input,textarea,select')) userScroll = Date.now(); });
+
+  // ---------- 6. controls ----------
+  function readRoot(){
+    const pg = document.querySelector('main > .page:not(.hidden)'); if (!pg) return document.querySelector('main');
+    return pg.classList.contains('tp-all') ? pg.querySelector('.tp-panels') : pg.querySelector('.tp-panel:not([hidden])') || pg;
+  }
+  function start(from){
+    halt(); root = readRoot(); blocks = collect(root);
+    if (!blocks.length){ toast('Nothing to read on this part of the page.'); return stop(); }
+    bar.hidden = false; fab.hidden = true; begin(from || 0);
+  }
+  function stop(){ halt(); unmark(); setState('idle'); bar.hidden = true; fab.hidden = false; panel.hidden = true; root = null; }
+  function toggle(){
+    if (state === 'idle') return start();
+    if (state === 'playing'){ if (eng !== 'web' && src && wake) ctx.suspend(); else halt(); setState('paused'); return; }
+    if (eng !== 'web' && src && wake){ ctx.resume(); setState('playing'); } else begin(Math.max(0, curBi));
+  }
+  const step = d => { if (state !== 'idle') begin(Math.max(0, curBi) + d); };
+  document.addEventListener('click', e => {
+    if (state === 'idle' || !root || !root.contains(e.target) || e.target.closest('a,button,summary,input,select,textarea,label,.tts-bar')) return;
+    let best = -1; blocks.forEach((b, i) => { if (b.el.contains(e.target) && (best < 0 || blocks[best].el.contains(b.el))) best = i; });
+    if (best >= 0) begin(best);
+  });
+
+  // ---------- 7. UI ----------
+  document.body.insertAdjacentHTML('beforeend', `<button class="tts-fab tts-skip" title="Read this page aloud, word by word">🔊 Listen</button>
+  <div class="tts-bar tts-skip" role="region" aria-label="Read aloud" hidden>
+    <button data-a="prev" title="Previous paragraph" aria-label="Previous paragraph">⏮</button><button data-a="toggle" class="tts-main" aria-label="Pause">⏸</button><button data-a="next" title="Next paragraph" aria-label="Next paragraph">⏭</button><button data-a="stop" title="Stop" aria-label="Stop">⏹</button>
+    <select data-s="rate" aria-label="Speed">${[0.75, 0.9, 1, 1.15, 1.3, 1.5, 1.75, 2].map(r => `<option value="${r}">${r}×</option>`).join('')}</select>
+    <span class="tts-status" aria-live="polite"></span><button data-a="settings" title="Voice settings" aria-label="Voice settings">⚙</button>
+    <div class="tts-set" hidden>
+      <h4>🔊 Voice</h4>
+      <label>Engine <select data-s="engine"><option value="piper">Natural voice (recommended)</option><option value="kokoro">Studio voice (most lifelike, needs a fast computer)</option><option value="web">Browser voice (instant)</option></select></label>
+      <p class="tts-msg stat-label"></p>
+      <label>Studio voice <select data-s="kvoice">${KVOICES.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>
+      <label>Browser voice <select data-s="bvoice"><option value="">Best available (automatic)</option></select></label>
+      <p class="stat-label">Every option is free, needs no account and sends nothing you read anywhere; the voices run on your own computer. <b>Natural voice:</b> Piper (MIT license) with the LJ Speech voice, trained on public-domain recordings; downloads about 64 MB once. <b>Studio voice:</b> Kokoro-82M (Apache-2.0, trained only on public-domain and permissively licensed audio); downloads about 90 MB once and may pause between sentences on slower computers. Tip: click any paragraph while reading to jump to it.</p>
+    </div>
+  </div>`);
+  const bar = document.querySelector('.tts-bar'), fab = document.querySelector('.tts-fab'), panel = bar.querySelector('.tts-set'), $ = s => bar.querySelector(s);
+  const status = msg => { $('.tts-status').textContent = msg || `${NAMES[eng]} · ¶ ${Math.max(1, curBi + 1)}/${blocks.length}`; };
+  const setState = s => { state = s; $('.tts-main').textContent = s === 'playing' ? '⏸' : '▶'; $('.tts-main').setAttribute('aria-label', s === 'playing' ? 'Pause' : 'Play'); if (s !== 'idle') status(); };
+  const engMsg = () => { const e = engine(), v = WEB && webVoice();
+    $('.tts-msg').textContent = (down[cfg.engine] ? down[cfg.engine] + '. ' : !CAN_N && cfg.engine !== 'web' ? 'This browser cannot run the neural voices. ' : '') +
+      (e === 'web' ? `Using the browser voice${v ? ` (${v.name})` : ''}.` : `Using the ${NAMES[e].toLowerCase()}${ready[e] ? ', loaded and ready.' : `. It downloads (${SIZE[e]}, one time) when you press Listen.`}`); };
+  function fillBrowserVoices(){
+    if (!WEB) return; const sel = $('[data-s=bvoice]');
+    sel.innerHTML = '<option value="">Best available (automatic)</option>' + webVoices().map(v => `<option value="${esc(v.voiceURI)}">${esc(v.name)} · ${v.lang}</option>`).join(''); sel.value = cfg.bvoice;
+  }
+  if (WEB) speechSynthesis.addEventListener('voiceschanged', fillBrowserVoices);
+  $('[data-s=rate]').value = String(cfg.rate); $('[data-s=engine]').value = cfg.engine; $('[data-s=kvoice]').value = cfg.kvoice;
+  fab.addEventListener('click', () => start());
+  bar.addEventListener('click', e => {
+    const a = (e.target.closest('button[data-a]') || {}).dataset; if (!a || !a.a) return;
+    if (a.a === 'toggle') toggle(); else if (a.a === 'stop') stop(); else if (a.a === 'prev') step(-1); else if (a.a === 'next') step(1);
+    else if (a.a === 'settings'){ panel.hidden = !panel.hidden; if (!panel.hidden){ engMsg(); fillBrowserVoices(); } }
+  });
+  bar.addEventListener('change', e => {
+    const s = e.target.dataset.s; if (!s) return;
+    cfg[s] = s === 'rate' ? +e.target.value : e.target.value; put(s, String(cfg[s]));
+    if (s === 'engine'){ down.piper = down.kokoro = ''; engMsg(); }
+    if (state !== 'idle') begin(Math.max(0, curBi));
+  });
+  return {start, stop, toggle, get state(){ return state; }, _collect: collect, _chunk: chunkify, _say: say};
+})();
+
 // ======================= STATE =======================
 const STORE_KEY = 'mstlab-v1';
 const store = (() => { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; } })();
@@ -10602,12 +11133,14 @@ function mountPrim(){
 // ======================= HOME & VIDEOS =======================
 // ======================= ROUTER =======================
 function route(){
-  const page = (location.hash || '#home').slice(1);
+  const [page, sub] = (location.hash || '#home').slice(1).split('/');
   const id = document.getElementById('page-' + page) ? page : 'home';
+  TTS.stop();
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('hidden', p.id !== 'page-' + id));
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('active', a.dataset.page === id));
   const act = document.querySelector('.nav a.active'); if (act && act.closest('details')) act.closest('details').open = true;
   const pg = document.getElementById('page-' + id);
+  mountTopic(pg, sub);
   mountDeep(pg);
   if (pg) pg.querySelectorAll('.qa[data-topic], .qa[data-topics]').forEach(mountQA);
   mountLectureFor(id); extrasFor(id);

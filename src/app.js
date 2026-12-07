@@ -326,12 +326,14 @@ function mountPrim(){
 // ======================= HOME & VIDEOS =======================
 // ======================= ROUTER =======================
 function route(){
-  const page = (location.hash || '#home').slice(1);
+  const [page, sub] = (location.hash || '#home').slice(1).split('/');
   const id = document.getElementById('page-' + page) ? page : 'home';
+  TTS.stop();
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('hidden', p.id !== 'page-' + id));
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('active', a.dataset.page === id));
   const act = document.querySelector('.nav a.active'); if (act && act.closest('details')) act.closest('details').open = true;
   const pg = document.getElementById('page-' + id);
+  mountTopic(pg, sub);
   mountDeep(pg);
   if (pg) pg.querySelectorAll('.qa[data-topic], .qa[data-topics]').forEach(mountQA);
   mountLectureFor(id); extrasFor(id);

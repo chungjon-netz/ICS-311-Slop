@@ -201,10 +201,13 @@ function extrasFor(id){
   const page = document.getElementById('page-' + id); if (!page || page.dataset.extras) return;
   const e = ELI5[id]; if (!e || !DIAGRAMS[id]){ page.dataset.extras = '1'; return; }
   page.dataset.extras = '1';
+  const box = `<div class="eli5-box kid-only fade"><div class="eli5-head"><span class="eli5-badge">🧒 Simple mode</span><h3>${e.title}</h3></div><ul>${e.pts.map(p => `<li>${p}</li>`).join('')}</ul></div>`;
+  const pic = `<div class="card diagram-card"><div class="dg-head"><h3>🖼️ Picture it</h3><span class="pill">diagram</span></div>${DIAGRAMS[id]()}</div>`;
+  const head = page.querySelector(':scope > .tp-head'), notes = page.querySelector('.tp-panel[data-tab="notes"] .cn-main');
+  if (head){ head.insertAdjacentHTML('beforeend', box); (notes || head).insertAdjacentHTML(notes ? 'afterbegin' : 'beforeend', pic); return; }
   const lead = page.querySelector(':scope > p.lead');
   let anchor = lead && lead.nextElementSibling && lead.nextElementSibling.classList.contains('row') ? lead.nextElementSibling : lead;
-  const html = `<div class="eli5-box kid-only fade"><div class="eli5-head"><span class="eli5-badge">🧒 Simple mode</span><h3>${e.title}</h3></div><ul>${e.pts.map(p => `<li>${p}</li>`).join('')}</ul></div>
-    <div class="card diagram-card"><div class="dg-head"><h3>🖼️ Picture it</h3><span class="pill">diagram</span></div>${DIAGRAMS[id]()}</div>`;
+  const html = box + pic;
   if (anchor) anchor.insertAdjacentHTML('afterend', html); else page.insertAdjacentHTML('afterbegin', html);
 }
 function mountExtras(){

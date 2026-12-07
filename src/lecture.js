@@ -187,20 +187,22 @@ t22: [
 ]
 };
 
-function lectureBlock(id){
+function lectureBlock(id, noGround){
   const X = LECTURE[id] || [];
   const corner = (((DEEP[id] || {}).deep) || []).map((d, i) => [d, i]).filter(([d]) => /^Professor's corner/.test(d[0]));
   const items = [...X.map((d, i) => [d, (KIDLEC[id] || [])[i]]), ...corner.map(([d, i]) => [d, (KIDDEEP[id] || [])[i]])];
-  const ground = groundHTML(id);
+  const ground = noGround ? '' : groundHTML(id);
   if (!items.length && !ground) return '';
   return `<h2>🎓 Professor's lecture</h2><p class="stat-label">Taught the way the course intends — intuition first, textbook grounding, a worked example, then what exams actually test.</p><div class="deep">${ground ? `<details class="card deep-item ground-card" open><summary><h3>Start here: the ground-up explanation</h3></summary><div class="deep-body">${ground}</div></details>` : ''}${items.map(([[h, b], k]) => `<details class="card deep-item"><summary><h3>${h}</h3></summary><div class="deep-body">${k ? `<div class="pro-only">${b}</div><div class="kid-only">${k}</div>` : b}</div></details>`).join('')}</div>`;
 }
 function mountLectureFor(id){
   const pg = document.getElementById('page-' + id); if (!pg || pg.querySelector('.lecture-block')) return;
-  if (!lectureBlock(id)) return;
+  const slot = pg.querySelector('.tp-lec-slot'), body = lectureBlock(id, !!slot);
+  if (!body) return;
   const qa = pg.querySelector('.qa');
-  const html = `<div class="lecture-block">${lectureBlock(id)}</div>`;
-  if (qa){ const h = qa.previousElementSibling; if (h && /^H[1-6]$/.test(h.tagName)) h.insertAdjacentHTML('beforebegin', html); else qa.insertAdjacentHTML('beforebegin', html); }
+  const html = `<div class="lecture-block">${body}</div>`;
+  if (slot) slot.insertAdjacentHTML('afterbegin', html);
+  else if (qa){ const h = qa.previousElementSibling; if (h && /^H[1-6]$/.test(h.tagName)) h.insertAdjacentHTML('beforebegin', html); else qa.insertAdjacentHTML('beforebegin', html); }
   else pg.insertAdjacentHTML('beforeend', html);
 }
 function mountLectures(){ Object.keys(LECTURE).forEach(mountLectureFor); }

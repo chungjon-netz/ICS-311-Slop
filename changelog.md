@@ -4,6 +4,17 @@ Release notes for the ICS 311 Algorithms Study Hub. Entries are grouped by versi
 
 ---
 
+## v1.8 — Study-Hub Layout & Read Aloud (2026-12-07)
+
+Topic pages are reorganized so each part of studying has its own place, and any page can be read aloud.
+
+- **Tabbed topic pages.** Each topic now opens with a header card and a sticky tab bar: Learn, Notes, Lecture, Explore (step-throughs, tools and the complexity table), Watch, Practice, and Everything (all sections on one page). Tabs show a ✓ once visited, the bar shows how many sections you've covered, and each tab ends with a "Next" button. Links can open a specific tab (for example `#t18/practice`), and the arrow keys move between tabs.
+- **Cornell-style notes.** The Learn and Notes tabs use a Cornell layout: a cue column with key terms and recall questions (answers hidden until tapped) and an outline of the page, the notes beside it, and a summary strip underneath. Learn holds the ground-up explanation; its summary lists the key ideas, common mistakes and a study habit. On phones the notes come first, then the cues and summary.
+- **Read aloud.** A 🔊 Listen button reads the open tab (or the current page) word for word, highlighting each word and following along as it scrolls. Click any paragraph to jump there; the player has play/pause, previous/next paragraph, stop and speed (0.75–2×). Symbols are spoken as words (Θ → "theta", ≤ → "at most", n² → "n squared"). Voices are free, need no account, and run on your own device, so nothing you read is sent anywhere:
+  - *Natural voice* (default): Piper with the LJ Speech voice, trained on public-domain recordings. One-time 64 MB download.
+  - *Studio voice*: Kokoro-82M (Apache-2.0, trained only on public-domain and permissively licensed audio), more lifelike but too slow for continuous reading on most computers. One-time 90 MB download.
+  - *Browser voice*: the best voice your browser offers, instant; also the fallback if a model can't load.
+
 ## v1.7 — Deeper Explanations Across the Course (2026-12-02)
 
 A clarity pass on the material students find hardest, aimed at readers who are struggling with the notation or the proofs.
