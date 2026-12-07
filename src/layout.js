@@ -15,7 +15,9 @@ const tpSeen = (() => { try { return JSON.parse(localStorage.getItem('ics311-tp-
 const tpSaveSeen = () => { try { localStorage.setItem('ics311-tp-seen', JSON.stringify(tpSeen)); } catch (e) {} };
 const tpLast = {};
 
-const cornell = (cue, main, sum) => `<div class="cornell"><aside class="cn-cue" aria-label="Cues and questions">${cue}</aside><div class="cn-main">${main}</div>${sum ? `<section class="cn-sum" aria-label="Summary"><h3 class="cn-sum-h">📌 Summary</h3>${sum}</section>` : ''}</div>`;
+// .cn-body holds the cue column and the notes, so the sticky cue column can only travel within the
+// notes' height and stops at the summary strip.
+const cornell = (cue, main, sum) => `<div class="cornell"><div class="cn-body"><aside class="cn-cue" aria-label="Cues and questions">${cue}</aside><div class="cn-main">${main}</div></div>${sum ? `<section class="cn-sum" aria-label="Summary"><h3 class="cn-sum-h">📌 Summary</h3>${sum}</section>` : ''}</div>`;
 const cnQs = (title, qs, cls) => qs && qs.length ? `<h4>${title}</h4>${qs.map(([q, a]) => `<details class="${cls}"><summary>${q}</summary><div>${a}</div></details>`).join('')}` : '';
 
 function learnPanel(id){
@@ -97,6 +99,7 @@ function tpShow(pg, tab, user){
   pg.querySelectorAll('.tp-tab').forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
   pg.querySelectorAll('.tp-panel').forEach(p => p.hidden = tab !== 'all' && p.dataset.tab !== tab);
   tpLast[id] = tab;
+  const tb = pg.querySelector('.tp-bar'); if (tb.offsetHeight) pg.style.setProperty('--tp-bar-h', tb.offsetHeight + 'px');
   if (tab !== 'all'){ (tpSeen[id] = tpSeen[id] || {})[tab] = 1; tpSaveSeen(); }
   const seen = tpSeen[id] || {}, tabs = [...pg.querySelectorAll('.tp-tab')].filter(b => b.dataset.tab !== 'all');
   tabs.forEach(b => { b.classList.toggle('seen', !!seen[b.dataset.tab]); b.querySelector('.ck').textContent = seen[b.dataset.tab] ? '✓' : ''; });
