@@ -31,22 +31,24 @@ function topicPage(t){
   const res = [`<span class="res">📖 <b>Reading:</b> ${t.reading}</span>`, `<span class="res">📝 <b>Lecture notes:</b> ${t.notes ? t.notes.split(', ').map(n => SCHED.notes[n] ? `<a href="${SCHED.notes[n]}" target="_blank" rel="noopener">${n} ↗</a>` : n).join(', ') : 'none for this topic'}</span>`,
     `<span class="res">🎬 <b>Screencasts:</b> ${t.videos.length ? [...new Set(t.videos.map(v => v[1].split(' · ')[0]))].join(', ') : 'none'}</span>`];
   (t.extra || []).forEach(([l, u]) => res.push(`<a class="res link" href="${u}" target="_blank" rel="noopener">🔗 ${l} ↗</a>`));
-  return `<section class="page hidden" id="page-${t.id}">
-  <div class="row" style="gap:8px"><span class="eyebrow" style="color:${t.color};border-color:${t.color}55;background:${t.color}14">${t.when} · Topic ${t.num}</span><a class="eyebrow mt-tag" href="#${g.id}">📝 ${g.final ? 'New topic for the Final Exam' : 'Core concept for ' + g.name}</a></div>
+  return `<section class="page hidden" id="page-${t.id}">${topicShell(t.id, `<div class="row" style="gap:8px"><span class="eyebrow" style="color:${t.color};border-color:${t.color}55;background:${t.color}14">${t.when} · Topic ${t.num}</span><a class="eyebrow mt-tag" href="#${g.id}">📝 ${g.final ? 'New topic for the Final Exam' : 'Core concept for ' + g.name}</a></div>
   <h1>${t.title} <span class="grad">${t.grad}</span></h1>
   <p class="lead">${t.lead}</p>
   <div class="row res-row">${res.join('')}</div>
-  ${t.warn ? `<div class="callout" style="border-color:var(--warn);background:rgba(251,191,36,.08)">⏰ ${t.warn}</div>` : ''}
-  ${learnBlock(t.id)}
-  ${t.html}
-  ${deepBlock(t.id)}
-  <h2>🎬 Screencasts</h2>
-  ${t.videos.length ? `<div class="vgrid">${t.videos.map(v => ytLite(...v)).join('')}</div>` : '<p class="stat-label">No course screencasts for this topic. Use the reading and any extra video below.</p>'}
-  ${(t.mit || []).length ? `<h3>Additional screencasts (MIT 6.046J)</h3><div class="vgrid">${t.mit.map(v => ytLite(...v)).join('')}</div>` : ''}
-  ${t.prereq.length ? `<h2>📚 Prerequisite review</h2><div class="chips">${t.prereq.map(prereqChip).join('')}</div>` : ''}
-  <h2>🧠 Practice this topic</h2>
-  <div class="card qa" data-topic="${t.id}"></div>
-</section>`;
+  ${t.warn ? `<div class="callout" style="border-color:var(--warn);background:rgba(251,191,36,.08)">⏰ ${t.warn}</div>` : ''}`, {
+    notes: t.html,
+    watch: watchHTML(t.videos, t.mit, t.prereq),
+    practice: `<div class="card qa" data-topic="${t.id}"></div>`})}</section>`;
+}
+// A topic page is a header plus named parts; mountTopic (layout.js) turns them into tabs on first visit.
+function topicShell(id, head, parts){
+  parts = {explore: deepBlock(id, 'explore'), dive: deepBlock(id, 'dive'), ...parts};
+  return `<header class="tp-head" style="--tc:${TMETA[id].color}">${head}</header>` + Object.entries(parts).map(([k, v]) => `<div class="tp-src" data-part="${k}">${v || ''}</div>`).join('');
+}
+function watchHTML(videos, mit, prereq){
+  return `<h2>🎬 Screencasts</h2>${videos.length ? `<div class="vgrid">${videos.map(v => ytLite(...v)).join('')}</div>` : '<p class="stat-label">No course screencasts for this topic. Use the reading and any extra video below.</p>'}
+  ${(mit || []).length ? `<h3>Additional screencasts (MIT 6.046J)</h3><div class="vgrid">${mit.map(v => ytLite(...v)).join('')}</div>` : ''}
+  ${prereq.length ? `<h2>📚 Prerequisite review</h2><div class="chips">${prereq.map(prereqChip).join('')}</div>` : ''}`;
 }
 function groupPage(g){
   const ex = g.excluded && TMETA[g.excluded], fin = !!g.final;
@@ -63,17 +65,6 @@ function groupPage(g){
 }
 
 const kidNote = t => t ? `<p class="kid-only eli5-note">${t}</p>` : '';
-function learnBlock(id){
-  const L = LEARN[id]; if (!L) return '';
-  const E = L.eli5 || {};
-  return `<div class="learn card"><div class="learn-head"><h2 style="margin:0">🎯 Learn it on purpose</h2><span class="pill">core concepts</span></div>
-  ${kidNote(E.goal)}${L.goal ? `<p class="learn-goal"><b>Goal:</b> ${L.goal}</p>` : ''}
-  <div class="grid g2"><div>${kidNote(E.key)}<h3>🔑 Key ideas to own</h3><ol class="keys">${L.key.map(k => `<li>${k}</li>`).join('')}</ol></div>
-  <div>${kidNote(E.mistakes)}<h3>⚠️ Common mistakes</h3><ul class="clean">${L.mistakes.map(m => `<li>${m}</li>`).join('')}</ul></div></div>
-  ${kidNote(E.prompts)}<h3>🧠 Check yourself <span class="stat-label" style="font-weight:400">· answer out loud or on paper before you peek</span></h3>
-  <div class="prompts">${L.prompts.map(([q, a], i) => `<details class="prompt"><summary><span class="pn">${i + 1}</span>${q}</summary><div class="pa">${a}</div></details>`).join('')}</div>
-  <p class="habit">📌 <b>Study habit:</b> ${L.habit || 'Close the page, write the key ideas from memory, then compare. Re-test yourself tomorrow and again in 3 days.'}</p></div>`;
-}
 function reviewBlock(g){
   const R = REVIEW[g.id]; if (!R) return '';
   const E = R.eli5 || {};
@@ -107,16 +98,17 @@ DIAGRAMS.home = () => fig(D.svg(780, 170, D.text(390, 26, 'the semester at a gla
 ELI5.home = {title: 'What is this site?', pts: ['📚 It is a study buddy for ICS 311, the class about <b>algorithms</b> (smart recipes for computers).', '🗂️ The lessons are sorted into piles, one pile for each big test (midterm).', '🎬 Every lesson has notes, pictures, videos, and practice questions.', '🧒 Keep this switch on to see a simple explanation at the top of every page.']};
 
 // ---- course-site links for the Topic 16–17 pages ----
+// The Topic 16–17 pages are hand-written in index.html: split them into the same header + parts shell.
 ['ds','mst','kruskal','prim','fib'].forEach(id => {
   const pg = document.getElementById('page-' + id), lead = pg && pg.querySelector(':scope > p.lead'); if (!lead) return;
-  const n = id === 'ds' || id === 'fib' ? 'Topic 16' : 'Topic 17';
-  lead.insertAdjacentHTML('afterend', `<div class="row res-row"><span class="res">📅 <b>Week 12 · Mon 11/09</b></span><span class="res">📖 <b>Reading:</b> ${id === 'fib' ? 'Fibonacci heaps are not in the CLRS 4e print book (they were Ch. 19 in the 3rd edition)' : 'CLRS 19.1, 19.3 &amp; 21; Lemmas 19.11–19.13, Theorem 19.14'}</span><span class="res">📝 <b>Lecture notes:</b> <a href="${SCHED.notes[n]}" target="_blank" rel="noopener">${n} ↗</a>${n === 'Topic 16' ? ' (skip the linked-list representation: the forest is much better)' : ''}</span><span class="res">🎬 <b>Screencasts:</b> 17A, 17B, 17C</span></div>`);
-  if (id === 'ds') pg.querySelector('.qa').insertAdjacentHTML('beforebegin', '<div class="callout cyan">📌 <b>About the assigned lemmas:</b> in CLRS 4e, Lemmas 19.11–19.13 and Theorem 19.14 (Section 19.4) are the amortized analysis of union by rank with path compression. MAKE-SET costs O(1) amortized (19.11), LINK and FIND-SET cost O(α(n)) amortized (19.12–19.13), so m operations take O(m α(n)) (Theorem 19.14). The course notes say you only need the result, not the proof.</div>');
-  if (id === 'mst') pg.querySelector('.qa').insertAdjacentHTML('beforebegin', `<h2>🎬 Additional screencast</h2><div class="vgrid">${ytLite('FPEMBWg_WlY', 'MIT Lecture 16 (from 23:26)', 1406)}</div><h2>📚 Prerequisite review</h2><div class="chips">${['ICS 241 Ch 11.4: Spanning Trees', 'ICS 241 Ch 11.5: Minimum Spanning Trees'].map(prereqChip).join('')}</div>`);
+  const n = id === 'ds' || id === 'fib' ? 'Topic 16' : 'Topic 17', kids = [...pg.children], qa = pg.querySelector(':scope > .qa');
+  const head = kids.slice(0, kids.indexOf(lead) + 1).map(el => el.outerHTML).join('') + `<div class="row res-row"><span class="res">📅 <b>Week 12 · Mon 11/09</b></span><span class="res">📖 <b>Reading:</b> ${id === 'fib' ? 'Fibonacci heaps are not in the CLRS 4e print book (they were Ch. 19 in the 3rd edition)' : 'CLRS 19.1, 19.3 &amp; 21; Lemmas 19.11–19.13, Theorem 19.14'}</span><span class="res">📝 <b>Lecture notes:</b> <a href="${SCHED.notes[n]}" target="_blank" rel="noopener">${n} ↗</a>${n === 'Topic 16' ? ' (skip the linked-list representation: the forest is much better)' : ''}</span><span class="res">🎬 <b>Screencasts:</b> 17A, 17B, 17C</span></div>`;
+  const notes = kids.slice(kids.indexOf(lead) + 1).filter(el => el !== qa).map(el => el.outerHTML).join('') +
+    (id === 'ds' ? '<div class="callout cyan">📌 <b>About the assigned lemmas:</b> in CLRS 4e, Lemmas 19.11–19.13 and Theorem 19.14 (Section 19.4) are the amortized analysis of union by rank with path compression. MAKE-SET costs O(1) amortized (19.11), LINK and FIND-SET cost O(α(n)) amortized (19.12–19.13), so m operations take O(m α(n)) (Theorem 19.14). The course notes say you only need the result, not the proof.</div>' : '');
+  pg.innerHTML = topicShell(id, head, {notes,
+    watch: watchHTML(EXIST_VIDS[id] || [], [], id === 'mst' ? ['ICS 241 Ch 11.4: Spanning Trees', 'ICS 241 Ch 11.5: Minimum Spanning Trees'] : []),
+    practice: qa ? qa.outerHTML : ''});
 });
-
-['ds','mst','kruskal','prim','fib'].forEach(id => { const pg = document.getElementById('page-' + id), rr = pg && pg.querySelector(':scope > .res-row'); if (rr) rr.insertAdjacentHTML('afterend', learnBlock(id)); });
-['ds','mst','kruskal','prim','fib'].forEach(id => { const pg = document.getElementById('page-' + id), qa = pg && pg.querySelector('.qa'); if (qa && DEEP[id]) qa.insertAdjacentHTML('beforebegin', deepBlock(id)); });
 // ---- render pages & nav ----
 document.getElementById('page-videos').insertAdjacentHTML('beforebegin', GROUPS.map(g => groupPage(g) + g.topics.filter(id => COURSE.some(t => t.id === id)).map(id => topicPage(TMETA[id])).join('')).join(''));
 const YEAR = 2026;
