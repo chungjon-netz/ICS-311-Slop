@@ -516,8 +516,9 @@ a.chip.link:hover{border-color:var(--accent2);text-decoration:none}
 .tp-panel [id]{scroll-margin-top:80px}
 
 /* Cornell notes: cue column | notes, summary strip underneath */
-.cornell{display:grid;grid-template-columns:minmax(220px,27%) minmax(0,1fr);border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);overflow:clip}
-.cn-cue{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;padding:18px 16px 22px;font-size:.92rem}
+.cornell{border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);overflow:clip}
+.cn-body{display:grid;grid-template-columns:minmax(220px,27%) minmax(0,1fr)}
+.cn-cue{--cn-top:calc(var(--tp-bar-h,58px) + 12px);position:sticky;top:var(--cn-top);align-self:start;box-sizing:border-box;max-height:calc(100vh - var(--cn-top) - 12px);overflow:auto;overscroll-behavior:contain;padding:18px 16px 22px;font-size:.92rem}
 .cn-cue h4{margin:18px 0 8px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
 .cn-cue h4:first-child{margin-top:0}
 .cn-tip{margin:-4px 0 8px;color:var(--dim);font-size:.8rem}
@@ -530,7 +531,7 @@ a.chip.link:hover{border-color:var(--accent2);text-decoration:none}
 .cn-main{min-width:0;padding:20px 26px 24px;border-left:2px solid rgba(239,68,68,.45)}
 .cn-main>:first-child,.cn-main>.ground>:first-child{margin-top:0}
 .cn-main>.diagram-card{margin-bottom:18px}
-.cn-sum{grid-column:1/-1;padding:16px 24px 20px;border-top:2px solid rgba(239,68,68,.45);background:linear-gradient(135deg,rgba(139,92,246,.07),rgba(34,211,238,.04))}
+.cn-sum{padding:16px 24px 20px;border-top:2px solid rgba(239,68,68,.45);background:linear-gradient(135deg,rgba(139,92,246,.07),rgba(34,211,238,.04))}
 .cn-sum-h{margin:0 0 6px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
 .cn-sum h4{margin:10px 0 6px}
 
@@ -559,10 +560,9 @@ body:has(.tts-bar:not([hidden])) main{padding-bottom:120px}
   .tp-bar{padding-right:100px;margin-top:12px}
   .tp-tools{display:none}
   .tp-tab{padding:8px 10px}
-  .cornell{grid-template-columns:minmax(0,1fr)}
+  .cn-body{grid-template-columns:minmax(0,1fr)}
   .cn-main{order:1;border-left:0;padding:18px 16px}
   .cn-cue{order:2;position:static;max-height:none;border-top:2px solid rgba(239,68,68,.45)}
-  .cn-sum{order:3}
   .cn-sum{padding:14px 16px 18px}
   .tts-fab{right:12px;bottom:12px}
   .tts-status{display:none}
