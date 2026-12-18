@@ -206,7 +206,7 @@ function extrasFor(id){
   const head = page.querySelector(':scope > .tp-head'), notes = page.querySelector('.tp-panel[data-tab="notes"] .cn-main');
   if (head){ head.insertAdjacentHTML('beforeend', box); (notes || head).insertAdjacentHTML(notes ? 'afterbegin' : 'beforeend', pic); return; }
   const lead = page.querySelector(':scope > p.lead');
-  let anchor = lead && lead.nextElementSibling && lead.nextElementSibling.classList.contains('row') ? lead.nextElementSibling : lead;
+  let anchor = page.querySelector(':scope > .marquee') || (lead && lead.nextElementSibling && lead.nextElementSibling.classList.contains('row') ? lead.nextElementSibling : lead);
   const html = box + pic;
   if (anchor) anchor.insertAdjacentHTML('afterend', html); else page.insertAdjacentHTML('afterbegin', html);
 }

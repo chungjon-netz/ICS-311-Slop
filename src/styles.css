@@ -567,3 +567,66 @@ body:has(.tts-bar:not([hidden])) main{padding-bottom:120px}
   .tts-fab{right:12px;bottom:12px}
   .tts-status{display:none}
 }
+
+/* ======================= showcase & motion (showcase.js, motion.js) ======================= */
+/* display typography, Awwwards-style: big, tight, uppercase, with a small eyebrow above */
+.hero{position:relative;padding:clamp(18px,3vw,36px) 0 8px;--mx:-999px;--my:-999px;background:radial-gradient(520px circle at var(--mx) var(--my),rgba(139,92,246,.12),transparent 60%)}
+.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
+.hero-meta .eyebrow{margin:0}
+.hero-count{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid var(--border);border-radius:999px;background:var(--panel2);color:var(--text);font-size:.85rem}
+.hero-count:hover{border-color:var(--accent);text-decoration:none}
+.hero-count b{font-variant-numeric:tabular-nums}
+h1.display{font-size:clamp(2.9rem,8.2vw,7.6rem);line-height:.9;letter-spacing:-.05em;text-transform:uppercase;font-weight:850;margin:14px 0 20px;max-width:12ch}
+.hero .lead{font-size:clamp(1rem,1.3vw,1.15rem);max-width:760px}
+.hero-cta{margin:24px 0 8px}
+.sec-head{margin:56px 0 20px}
+.sec-eyebrow{display:block;font-size:.82rem;color:var(--muted);margin-bottom:6px}
+h2.display-2{font-size:clamp(2.1rem,4.6vw,3.8rem);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;font-weight:850;margin:0}
+main h1:not(.display){letter-spacing:-.03em}
+
+/* topic marquee */
+.marquee{position:relative;overflow:hidden;margin:28px calc(-1 * clamp(18px,3vw,64px)) 30px;padding:16px 0;border-block:1px solid var(--border);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mq-track{display:flex;width:max-content;animation:mq 90s linear infinite}
+.marquee:hover .mq-track,.marquee:focus-within .mq-track{animation-play-state:paused}
+.mq-set{display:flex;align-items:center;flex:none}
+.mq-item{display:inline-flex;align-items:baseline;gap:10px;padding:0 20px;font-size:clamp(1.25rem,2.4vw,2rem);font-weight:800;letter-spacing:-.03em;color:var(--text);white-space:nowrap;transition:color .2s}
+.mq-item:hover{color:var(--accent2);text-decoration:none}
+.mq-item .n{font-size:.55em;font-weight:700;letter-spacing:0}
+.mq-sep{color:var(--accent);font-size:1rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* topic of the day (like a "site of the day" feature) */
+#totd{margin:26px 0}
+.totd{--mx:-999px;--my:-999px;position:relative;overflow:hidden;padding:clamp(22px,3vw,40px);border-color:color-mix(in srgb,var(--tc) 35%,var(--border));background:radial-gradient(560px circle at var(--mx) var(--my),color-mix(in srgb,var(--tc) 16%,transparent),transparent 55%),linear-gradient(135deg,color-mix(in srgb,var(--tc) 9%,transparent),var(--panel) 65%)}
+.totd-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+.totd-meta>span:first-child{color:var(--text);font-weight:600}
+.totd-title{margin:14px 0 10px;font-size:clamp(2.2rem,6vw,5.2rem);line-height:.92;letter-spacing:-.05em;text-transform:uppercase;font-weight:850}
+.totd-num{display:block;font-size:.26em;letter-spacing:.04em;margin-bottom:8px}
+.totd-q{margin:16px 0 18px;max-width:900px;border:1px dashed var(--border);border-radius:12px;padding:10px 14px;background:var(--panel)}
+.totd-q>summary{cursor:pointer;font-weight:600}
+.totd-q>div{margin-top:8px;color:var(--muted)}
+
+/* pointer spotlight on cards (motion.js sets --mx/--my) */
+.topic-card{--mx:-999px;--my:-999px;background-image:radial-gradient(380px circle at var(--mx) var(--my),color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%)}
+.tp-head{--mx:-999px;--my:-999px;background:radial-gradient(520px circle at var(--mx) var(--my),color-mix(in srgb,var(--tc,var(--accent)) 14%,transparent),transparent 60%),linear-gradient(135deg,color-mix(in srgb,var(--tc,var(--accent)) 10%,transparent),var(--panel) 60%)}
+.btn.primary{transition:.15s,translate .25s cubic-bezier(.2,.7,.1,1)}
+
+/* scroll progress */
+.scroll-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--accent2));pointer-events:none}
+
+/* motion: only when motion.js is running and the reader hasn't asked for reduced motion */
+@media (prefers-reduced-motion:no-preference){
+  .motion .rv{opacity:0;translate:0 26px;transition:opacity .7s cubic-bezier(.2,.7,.1,1) var(--d,0ms),translate .8s cubic-bezier(.2,.7,.1,1) var(--d,0ms)}
+  .motion .rv.in{opacity:1;translate:0 0}
+  .motion .pg-in{animation:pgIn .55s cubic-bezier(.2,.7,.1,1)}
+  .motion .tp-panel:not([hidden]){animation:pgIn .4s cubic-bezier(.2,.7,.1,1)}
+  .sw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+  .split-go .sw>span{display:inline-block;animation:swUp .9s cubic-bezier(.2,.7,.1,1) both;animation-delay:calc(var(--i) * 55ms)}
+  .sw>.gw{background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+  :is([data-theme=light],[data-theme=green]) .sw>.gw{background-image:linear-gradient(90deg,var(--accent),var(--accent2))}
+}
+@keyframes pgIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes swUp{from{transform:translateY(110%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}.marquee{overflow-x:auto}.scroll-prog{display:none}}
+@media print{.rv{opacity:1!important;translate:none!important}.marquee,.scroll-prog{display:none}}
+@media (max-width:900px){h1.display{max-width:none}.sec-head{margin-top:40px}}

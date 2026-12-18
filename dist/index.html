@@ -577,6 +577,69 @@ body:has(.tts-bar:not([hidden])) main{padding-bottom:120px}
   .tts-status{display:none}
 }
 
+/* ======================= showcase & motion (showcase.js, motion.js) ======================= */
+/* display typography, Awwwards-style: big, tight, uppercase, with a small eyebrow above */
+.hero{position:relative;padding:clamp(18px,3vw,36px) 0 8px;--mx:-999px;--my:-999px;background:radial-gradient(520px circle at var(--mx) var(--my),rgba(139,92,246,.12),transparent 60%)}
+.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
+.hero-meta .eyebrow{margin:0}
+.hero-count{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid var(--border);border-radius:999px;background:var(--panel2);color:var(--text);font-size:.85rem}
+.hero-count:hover{border-color:var(--accent);text-decoration:none}
+.hero-count b{font-variant-numeric:tabular-nums}
+h1.display{font-size:clamp(2.9rem,8.2vw,7.6rem);line-height:.9;letter-spacing:-.05em;text-transform:uppercase;font-weight:850;margin:14px 0 20px;max-width:12ch}
+.hero .lead{font-size:clamp(1rem,1.3vw,1.15rem);max-width:760px}
+.hero-cta{margin:24px 0 8px}
+.sec-head{margin:56px 0 20px}
+.sec-eyebrow{display:block;font-size:.82rem;color:var(--muted);margin-bottom:6px}
+h2.display-2{font-size:clamp(2.1rem,4.6vw,3.8rem);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;font-weight:850;margin:0}
+main h1:not(.display){letter-spacing:-.03em}
+
+/* topic marquee */
+.marquee{position:relative;overflow:hidden;margin:28px calc(-1 * clamp(18px,3vw,64px)) 30px;padding:16px 0;border-block:1px solid var(--border);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mq-track{display:flex;width:max-content;animation:mq 90s linear infinite}
+.marquee:hover .mq-track,.marquee:focus-within .mq-track{animation-play-state:paused}
+.mq-set{display:flex;align-items:center;flex:none}
+.mq-item{display:inline-flex;align-items:baseline;gap:10px;padding:0 20px;font-size:clamp(1.25rem,2.4vw,2rem);font-weight:800;letter-spacing:-.03em;color:var(--text);white-space:nowrap;transition:color .2s}
+.mq-item:hover{color:var(--accent2);text-decoration:none}
+.mq-item .n{font-size:.55em;font-weight:700;letter-spacing:0}
+.mq-sep{color:var(--accent);font-size:1rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* topic of the day (like a "site of the day" feature) */
+#totd{margin:26px 0}
+.totd{--mx:-999px;--my:-999px;position:relative;overflow:hidden;padding:clamp(22px,3vw,40px);border-color:color-mix(in srgb,var(--tc) 35%,var(--border));background:radial-gradient(560px circle at var(--mx) var(--my),color-mix(in srgb,var(--tc) 16%,transparent),transparent 55%),linear-gradient(135deg,color-mix(in srgb,var(--tc) 9%,transparent),var(--panel) 65%)}
+.totd-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+.totd-meta>span:first-child{color:var(--text);font-weight:600}
+.totd-title{margin:14px 0 10px;font-size:clamp(2.2rem,6vw,5.2rem);line-height:.92;letter-spacing:-.05em;text-transform:uppercase;font-weight:850}
+.totd-num{display:block;font-size:.26em;letter-spacing:.04em;margin-bottom:8px}
+.totd-q{margin:16px 0 18px;max-width:900px;border:1px dashed var(--border);border-radius:12px;padding:10px 14px;background:var(--panel)}
+.totd-q>summary{cursor:pointer;font-weight:600}
+.totd-q>div{margin-top:8px;color:var(--muted)}
+
+/* pointer spotlight on cards (motion.js sets --mx/--my) */
+.topic-card{--mx:-999px;--my:-999px;background-image:radial-gradient(380px circle at var(--mx) var(--my),color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%)}
+.tp-head{--mx:-999px;--my:-999px;background:radial-gradient(520px circle at var(--mx) var(--my),color-mix(in srgb,var(--tc,var(--accent)) 14%,transparent),transparent 60%),linear-gradient(135deg,color-mix(in srgb,var(--tc,var(--accent)) 10%,transparent),var(--panel) 60%)}
+.btn.primary{transition:.15s,translate .25s cubic-bezier(.2,.7,.1,1)}
+
+/* scroll progress */
+.scroll-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--accent2));pointer-events:none}
+
+/* motion: only when motion.js is running and the reader hasn't asked for reduced motion */
+@media (prefers-reduced-motion:no-preference){
+  .motion .rv{opacity:0;translate:0 26px;transition:opacity .7s cubic-bezier(.2,.7,.1,1) var(--d,0ms),translate .8s cubic-bezier(.2,.7,.1,1) var(--d,0ms)}
+  .motion .rv.in{opacity:1;translate:0 0}
+  .motion .pg-in{animation:pgIn .55s cubic-bezier(.2,.7,.1,1)}
+  .motion .tp-panel:not([hidden]){animation:pgIn .4s cubic-bezier(.2,.7,.1,1)}
+  .sw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+  .split-go .sw>span{display:inline-block;animation:swUp .9s cubic-bezier(.2,.7,.1,1) both;animation-delay:calc(var(--i) * 55ms)}
+  .sw>.gw{background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+  :is([data-theme=light],[data-theme=green]) .sw>.gw{background-image:linear-gradient(90deg,var(--accent),var(--accent2))}
+}
+@keyframes pgIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes swUp{from{transform:translateY(110%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}.marquee{overflow-x:auto}.scroll-prog{display:none}}
+@media print{.rv{opacity:1!important;translate:none!important}.marquee,.scroll-prog{display:none}}
+@media (max-width:900px){h1.display{max-width:none}.sec-head{margin-top:40px}}
+
 </style>
 </head>
 <body>
@@ -596,18 +659,22 @@ body:has(.tts-bar:not([hidden])) main{padding-bottom:120px}
 <main>
 <!-- ============ HOME ============ -->
 <section class="page" id="page-home">
-  <span class="eyebrow">⚡ Study hub</span>
-  <h1>ICS 311 <span class="grad">Algorithms Study Hub</span></h1>
-  <p class="lead">Every topic from Week 1 onward, organized by week: interactive notes, all the course screencasts, diagrams, step-through visualizers, and an endless pool of randomized questions — multiple choice and pseudocode challenges graded on <b>correctness</b>, <b>modularity</b>, and <b>efficiency</b>.</p>
-  <div class="row" style="margin:22px 0 30px">
-    <a class="btn primary" href="#practice">🎯 Start random practice</a>
-    <a class="btn" href="#t01">📘 Start at Week 1</a><a class="btn" href="#mt1">1️⃣ Midterm 1</a><a class="btn" href="#mt2">2️⃣ Midterm 2</a><a class="btn" href="#mt3">3️⃣ Midterm 3</a><a class="btn" href="#mt4">4️⃣ Midterm 4</a><a class="btn" href="#final">🎓 Final</a>
+  <div class="hero">
+    <div class="hero-meta"><span class="eyebrow">⚡ ICS 311 · Study hub</span><a class="hero-count" id="final-count" href="#final"></a></div>
+    <h1 class="display">Algorithms <span class="grad">Study Hub.</span></h1>
+    <p class="lead">Every topic from Week 1 onward, organized by week: interactive notes, all the course screencasts, diagrams, step-through visualizers, and an endless pool of randomized questions — multiple choice and pseudocode challenges graded on <b>correctness</b>, <b>modularity</b>, and <b>efficiency</b>.</p>
+    <div class="row hero-cta">
+      <a class="btn primary" href="#practice">🎯 Start random practice</a>
+      <a class="btn" href="#t01">📘 Start at Week 1</a><a class="btn" href="#mt1">1️⃣ Midterm 1</a><a class="btn" href="#mt2">2️⃣ Midterm 2</a><a class="btn" href="#mt3">3️⃣ Midterm 3</a><a class="btn" href="#mt4">4️⃣ Midterm 4</a><a class="btn" href="#final">🎓 Final</a>
+    </div>
   </div>
+  <div class="marquee tts-skip" id="topic-marquee" aria-label="Every topic"></div>
   <div class="grid g3" id="home-stats"></div>
+  <div id="totd"></div>
   <div class="card" id="home-cal"></div>
-  <h2>Topics by week</h2>
+  <div class="sec-head"><span class="sec-eyebrow">Browse</span><h2 class="display-2">Topics, <span class="grad">by week.</span></h2></div>
   <div id="topic-cards"></div>
-  <h2>Topics 16–17: how it all connects</h2>
+  <div class="sec-head"><span class="sec-eyebrow">Topics 16–17</span><h2 class="display-2">How it all <span class="grad">connects.</span></h2></div>
   <div class="card">
     <div class="grid g3">
       <div><h3>1 · Union-Find</h3><p class="lead" style="font-size:.95rem">A forest of trees with <b>union by rank</b> + <b>path compression</b> gives near-constant <span class="math">O(α(n))</span> amortized operations.</p></div>
@@ -2300,7 +2367,7 @@ function extrasFor(id){
   const head = page.querySelector(':scope > .tp-head'), notes = page.querySelector('.tp-panel[data-tab="notes"] .cn-main');
   if (head){ head.insertAdjacentHTML('beforeend', box); (notes || head).insertAdjacentHTML(notes ? 'afterbegin' : 'beforeend', pic); return; }
   const lead = page.querySelector(':scope > p.lead');
-  let anchor = lead && lead.nextElementSibling && lead.nextElementSibling.classList.contains('row') ? lead.nextElementSibling : lead;
+  let anchor = page.querySelector(':scope > .marquee') || (lead && lead.nextElementSibling && lead.nextElementSibling.classList.contains('row') ? lead.nextElementSibling : lead);
   const html = box + pic;
   if (anchor) anchor.insertAdjacentHTML('afterend', html); else page.insertAdjacentHTML('afterbegin', html);
 }
@@ -7187,7 +7254,7 @@ function renderHome(){
       return `<div class="wk-head"><b>📅 Week ${o.w}</b><span class="stat-label">${weekRange(o.w)}</span>${evs.map(e => `<span class="pill" style="color:${e.color}">${e.d.toLocaleDateString('en-US', {weekday: 'short'})} ${fmtD(e.d)} · ${e.title}</span>`).join('')}</div>` + (o.ids.length ? `<div class="grid g3">${o.ids.map(topicCard).join('')}</div>` : `<p class="wk-empty">No new ${g.name} topics this week.</p>`);
     }).join('') + '</div>';
   }).join('');
-  renderCalendar();
+  renderCalendar(); renderShowcase();
   document.querySelectorAll('.group-cards[data-group]').forEach(el => { el.innerHTML = GROUPS.find(x => x.id === el.dataset.group).topics.map(topicCard).join(''); });
 }
 function renderVideos(){
@@ -10808,6 +10875,126 @@ onmessage = ({data: m}) => {
   return {start, stop, toggle, get state(){ return state; }, _collect: collect, _chunk: chunkify, _say: say};
 })();
 
+// ======================= HOME SHOWCASE =======================
+// The home page's editorial pieces: a live countdown to the next exam, a scrolling marquee of every
+// topic, and a "Topic of the day" card (one topic per calendar day, with a quick self-check from its
+// ground-up explanation). renderShowcase runs from renderHome, so scores stay current.
+const EXAMS_AT = [['Midterm 1', 'mt1', [8, 9, 9, 0], 50], ['Midterm 2', 'mt2', [9, 7, 9, 0], 50], ['Midterm 3', 'mt3', [9, 28, 9, 0], 50], ['Midterm 4', 'mt4', [10, 25, 9, 0], 50], ['Final exam', 'final', [11, 18, 9, 45], 120]]
+  .map(([name, id, [m, d, h, mi], len]) => ({name, id, at: new Date(YEAR, m, d, h, mi), len}));
+let totdShift = 0;
+function countdownText(){
+  const now = new Date(), next = EXAMS_AT.find(e => now < new Date(+e.at + e.len * 6e4));
+  if (!next) return ['🎉 All exams done', 'final'];
+  const ms = next.at - now, when = next.at.toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric'}) + ', ' + next.at.toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit'});
+  if (ms <= 0) return [`✍️ ${next.name} in progress · good luck!`, next.id];
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+  return [`⏳ ${next.name} in <b>${d ? d + 'd ' : ''}${h}h ${String(m).padStart(2, '0')}m</b> · ${when}`, next.id];
+}
+function renderCountdown(){
+  const el = document.getElementById('final-count'); if (!el) return;
+  const [html, id] = countdownText(); el.innerHTML = html; el.href = '#' + id;
+}
+function renderShowcase(){
+  renderCountdown();
+  const ids = GROUPS.flatMap(g => g.topics);
+  const mq = document.getElementById('topic-marquee');
+  if (mq && !mq.firstChild){
+    const items = ids.map(id => { const t = TMETA[id]; return `<a class="mq-item" href="#${id}"><span class="n" style="color:${t.color}">${t.num}</span>${t.short}</a><span class="mq-sep" aria-hidden="true">✦</span>`; }).join('');
+    mq.innerHTML = `<div class="mq-track"><div class="mq-set">${items}</div><div class="mq-set" aria-hidden="true">${items.replace(/<a /g, '<a tabindex="-1" ')}</div></div>`;
+  }
+  const box = document.getElementById('totd'); if (!box) return;
+  const day = Math.floor((new Date() - new Date(YEAR, 0, 1)) / 864e5), id = ids[((day + totdShift) % ids.length + ids.length) % ids.length];
+  const t = TMETA[id], s = store.byTopic[id], g = GROUND[id] || {}, q = (g.check || [])[day % Math.max(1, (g.check || []).length)];
+  box.innerHTML = `<div class="totd card" style="--tc:${t.color}">
+    <div class="totd-meta"><span>${totdShift ? 'Random pick' : 'Topic of the day'}</span><span class="pill">${new Date().toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'})}</span><span>${s && s.a ? `Your score <b>${Math.round(100 * s.c / s.a)}%</b> of ${s.a}` : 'Not practiced yet'}</span></div>
+    <h2 class="totd-title"><span class="totd-num" style="color:${t.color}">${t.icon} ${t.num}</span>${t.short}</h2>
+    <p class="lead">${t.blurb}</p>
+    ${q ? `<details class="totd-q"><summary>⚡ Quick check: ${q[0]}</summary><div>${q[1]}</div></details>` : ''}
+    <div class="row"><a class="btn primary" href="#${id}">Learn it →</a><a class="btn" href="#${id}/practice">🧠 Practice</a><button class="btn ghost" data-totd="1">🎲 Another topic</button></div></div>`;
+  box.querySelector('[data-totd]').onclick = () => { totdShift = 1 + Math.floor(Math.random() * (ids.length - 1)) + totdShift; renderShowcase(); };
+}
+setInterval(renderCountdown, 30000);
+
+// ======================= MOTION =======================
+// Awwwards-style motion, kept cheap (transform/opacity only) and fail-safe:
+//  - scroll reveals: cards and headings rise in as they enter the viewport. Content is only hidden
+//    once an IntersectionObserver is watching it, and the classes are removed after the reveal so
+//    hover effects and later re-renders are untouched;
+//  - page titles slide up word by word, then the original markup is restored;
+//  - page and tab changes fade in, stat numbers count up, cards follow the pointer with a soft
+//    spotlight, primary buttons lean toward the cursor, and a thin bar shows scroll progress.
+// Everything is skipped when the reader asks for reduced motion.
+const MOTION = (() => {
+  const ok = !!window.IntersectionObserver && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const fine = !!(window.matchMedia && matchMedia('(pointer: fine)').matches);
+  if (ok) document.documentElement.classList.add('motion');
+  const RV = ':is(.card, .tp-head, .chain-step, .vcard, .callout, .wk-head, .sec-head, .marquee, .cornell, .hero > :not(h1)):not([data-rv])';
+  const done = el => { el.classList.remove('rv', 'in'); el.style.removeProperty('--d'); };
+  const io = ok && new IntersectionObserver(es => {
+    let i = 0;
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target; io.unobserve(el);
+      el.style.setProperty('--d', Math.min(i++, 6) * 70 + 'ms'); el.classList.add('in');
+      el.addEventListener('transitionend', () => done(el), {once: true}); setTimeout(() => done(el), 1600);
+    });
+  }, {rootMargin: '0px 0px -6% 0px', threshold: 0});
+  function reveal(root){
+    if (!ok || !root) return;
+    root.querySelectorAll(RV).forEach(el => {
+      el.dataset.rv = 1;
+      if (el.parentElement.closest('.rv, .qa, .tts-bar')) return;
+      el.classList.add('rv'); io.observe(el);
+    });
+  }
+  // Wrap each word (and each word of a gradient phrase) so it can slide up out of a clipping box.
+  function splitTitle(h){
+    if (!ok || !h) return;
+    if (h._orig == null) h._orig = h.innerHTML;
+    h.innerHTML = h._orig;
+    let i = 0;
+    const word = (w, cls) => { const o = document.createElement('span'), s = document.createElement('span'); o.className = 'sw'; s.className = cls || ''; s.textContent = w; s.style.setProperty('--i', i++); o.append(s); return o; };
+    const words = (text, cls) => { const f = document.createDocumentFragment(); text.split(/(\s+)/).forEach(p => p && f.append(/^\s+$/.test(p) ? p : word(p, cls))); return f; };
+    [...h.childNodes].forEach(n => {
+      if (n.nodeType === 3) n.replaceWith(words(n.data));
+      else if (n.nodeType === 1 && n.tagName !== 'BR'){ const t = n.textContent; n.textContent = ''; n.append(words(t, n.classList.contains('grad') ? 'gw' : '')); }
+    });
+    h.classList.remove('split-go'); void h.offsetWidth; h.classList.add('split-go');
+    clearTimeout(h._t); h._t = setTimeout(() => { h.innerHTML = h._orig; h.classList.remove('split-go'); }, 1100 + i * 55);
+  }
+  function countUp(root){
+    if (!ok || !root) return;
+    root.querySelectorAll('.stat').forEach(el => {
+      const m = el.textContent.match(/^(\d+)(.*)$/); if (!m || +m[1] === 0) return;
+      const to = +m[1], rest = m[2], t0 = performance.now();
+      const step = t => { const p = Math.min(1, (t - t0) / 900); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + rest; if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }
+  function page(pg){
+    if (!ok || !pg) return;
+    pg.classList.remove('pg-in'); void pg.offsetWidth; pg.classList.add('pg-in');
+    splitTitle(pg.querySelector('h1')); reveal(pg); countUp(pg);
+  }
+  if (ok){
+    // Pointer spotlight on cards and the magnetic lean on primary buttons (mouse only).
+    let raf = 0, ev = null;
+    if (fine) document.addEventListener('pointermove', e => { ev = e; if (!raf) raf = requestAnimationFrame(() => {
+      raf = 0; const t = ev.target.closest ? ev.target : null; if (!t) return;
+      const c = t.closest('.topic-card, .totd, .tp-head, .hero');
+      if (c){ const r = c.getBoundingClientRect(); c.style.setProperty('--mx', ev.clientX - r.left + 'px'); c.style.setProperty('--my', ev.clientY - r.top + 'px'); }
+      const b = t.closest('.btn.primary');
+      if (b){ const r = b.getBoundingClientRect(); b.style.translate = `${((ev.clientX - r.left) / r.width - 0.5) * 8}px ${((ev.clientY - r.top) / r.height - 0.5) * 6}px`; }
+    }); }, {passive: true});
+    document.addEventListener('pointerout', e => { const b = e.target.closest && e.target.closest('.btn.primary'); if (b && !b.contains(e.relatedTarget)) b.style.translate = ''; });
+    // Scroll progress bar.
+    document.body.insertAdjacentHTML('afterbegin', '<div class="scroll-prog" aria-hidden="true"></div>');
+    const bar = document.querySelector('.scroll-prog'); let sraf = 0;
+    addEventListener('scroll', () => { if (!sraf) sraf = requestAnimationFrame(() => { sraf = 0; const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; }); }, {passive: true});
+  }
+  return {page, reveal, ok};
+})();
+
 // ======================= STATE =======================
 const STORE_KEY = 'mstlab-v1';
 const store = (() => { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; } })();
@@ -11146,7 +11333,7 @@ function route(){
   mountTopic(pg, sub);
   mountDeep(pg);
   if (pg) pg.querySelectorAll('.qa[data-topic], .qa[data-topics]').forEach(mountQA);
-  mountLectureFor(id); extrasFor(id);
+  mountLectureFor(id); extrasFor(id); MOTION.page(pg);
   document.querySelector('.sidebar').classList.remove('open');
   window.scrollTo(0, 0);
 }

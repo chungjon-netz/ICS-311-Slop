@@ -336,7 +336,7 @@ function route(){
   mountTopic(pg, sub);
   mountDeep(pg);
   if (pg) pg.querySelectorAll('.qa[data-topic], .qa[data-topics]').forEach(mountQA);
-  mountLectureFor(id); extrasFor(id);
+  mountLectureFor(id); extrasFor(id); MOTION.page(pg);
   document.querySelector('.sidebar').classList.remove('open');
   window.scrollTo(0, 0);
 }
