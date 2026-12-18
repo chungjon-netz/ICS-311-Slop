@@ -1,16 +1,23 @@
 // ======================= PRINTABLE 2-PAGE CRIB SHEET =======================
-// CRIB_PRINT = {name, date, covers, color, md} is injected by build.py.
-// Lays out small cards into 2 landscape pages × 4 columns. Cards never split:
-// each is placed whole into a column, and the largest font size that fits all
-// cards on exactly 2 pages is chosen. The result is reported on <html data-fit>
-// so build.py can verify it before printing to PDF.
-(function(){
-  const P = CRIB_PRINT, PAGES = 2, COLS = 4, root = document.getElementById('root');
+// CRIB_PRINT = {name, date, covers, color, md, cols?, minPt?} is injected by build.py.
+// Lays out small cards into 2 pages × COLS columns (the page size comes from the
+// template). Cards never split: each is placed whole into a column, and the
+// largest font size that fits all cards on exactly 2 pages is chosen. The result
+// is reported on <html data-fit> so build.py can verify it before printing to PDF.
+// A markdown line "@sketch name | caption" becomes a drawing from crib-sketches.js,
+// and a paragraph starting "**Apply:**" gets the side-rule note style.
+function cribPrint(){
+  const P = CRIB_PRINT, PAGES = 2, COLS = P.cols || 4, MIN = P.minPt || 5.6, root = document.getElementById('root');
   const st = document.documentElement.style;
   st.setProperty('--acc', P.color); st.setProperty('--acc2', P.dark); st.setProperty('--accl', P.color + '99'); st.setProperty('--accbg', P.color + '14');
   // ---- markdown → cards: "## Section" labels the next card, "### Title" starts a card ----
   let title = '', intro = '', sec = null, card = null; const cards = [];
   cribBlocks(P.md, '—').forEach(b => {
+    if (typeof b === 'string'){
+      const s = b.match(/^<p>@sketch\s+(\w+)\s*(?:\|\s*)?([\s\S]*)<\/p>$/);
+      if (s) b = typeof SK !== 'undefined' ? SK.figure(s[1], s[2]) : '';
+      b = b.replace(/^<p><b>Apply:<\/b>/, '<p class="ap"><b>Apply:</b>');
+    }
     if (typeof b !== 'string'){
       if (b.h === 1) title = b.html;
       else if (b.h === 2){ sec = b.html; card = null; }
@@ -45,7 +52,7 @@
     return {cols, used: c + 1};
   }
   let fit = null, pt, lastFail = '';
-  for (pt = 10; pt >= 5.6; pt = Math.round((pt - 0.1) * 10) / 10){ fit = attempt(pt); if (fit) break; }
+  for (pt = 10; pt >= MIN; pt = Math.round((pt - 0.1) * 10) / 10){ fit = attempt(pt); if (fit) break; }
   // ---- verification report ----
   const rep = {ok: !!fit, pt, cards: cards.length, columnsUsed: fit ? fit.used : 0, problems: fit ? [] : ['does not fit on 2 pages; last attempt ' + lastFail]};
   if (fit){
@@ -53,7 +60,9 @@
     root.querySelectorAll('.pc').forEach((el, i) => { if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) rep.problems.push('card ' + i + ' overflows: ' + el.textContent.slice(0, 40)); });
     root.querySelectorAll('.sheet').forEach((s, i) => { if (s.scrollHeight > s.clientHeight + 1 || s.scrollWidth > s.clientWidth + 1) rep.problems.push('page ' + (i + 1) + ' overflows'); });
     if (fit.used <= COLS) rep.problems.push('page 2 is empty');
-    const clone = root.cloneNode(true); clone.querySelectorAll('code,pre').forEach(e => e.remove());
+    const clone = root.cloneNode(true); clone.querySelectorAll('code,pre,svg').forEach(e => e.remove());
+    root.querySelectorAll('.sk').forEach(f => { if (f.getBoundingClientRect().right > f.closest('.col').getBoundingClientRect().right + 1) rep.problems.push('sketch too wide'); });
+    if (/\[missing sketch/.test(root.textContent)) rep.problems.push('missing sketch');
     const text = clone.textContent;
     [[/\*\*/, '**'], [/`/, 'backtick'], [/\$[A-Za-z\\{]/, 'raw LaTeX $'], [/[A-Za-z0-9)]_[A-Za-z0-9({]/, 'raw _ subscript'], [/\^[A-Za-z0-9(]/, 'raw ^ superscript'], [/\|/, 'pipe'], [/undefined|NaN|\[object/, 'JS artifact'], [/^#|\n#/, 'heading marker'], [/\uFFFD/, 'replacement char']]
       .forEach(([re, what]) => { const m = text.match(re); if (m) rep.problems.push(what + ' near "' + text.slice(Math.max(0, m.index - 25), m.index + 25) + '"'); });
@@ -62,4 +71,7 @@
   }
   rep.ok = rep.ok && !rep.problems.length;
   document.documentElement.dataset.fit = JSON.stringify(rep);
-})();
+}
+// Measure only after the lettering font has loaded, or the fit is computed for the fallback font.
+if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('10pt "Margin Pencil"'), document.fonts.ready]).then(cribPrint, cribPrint);
+else cribPrint();

@@ -337,6 +337,7 @@ function route(){
   mountDeep(pg);
   if (pg) pg.querySelectorAll('.qa[data-topic], .qa[data-topics]').forEach(mountQA);
   mountLectureFor(id); extrasFor(id); MOTION.page(pg);
+  document.body.classList.toggle('on-topic', !!(pg && pg.querySelector('.tp-tools')));
   document.querySelector('.sidebar').classList.remove('open');
   window.scrollTo(0, 0);
 }
