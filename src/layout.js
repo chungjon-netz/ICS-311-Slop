@@ -105,6 +105,7 @@ function tpShow(pg, tab, user){
   tabs.forEach(b => { b.classList.toggle('seen', !!seen[b.dataset.tab]); b.querySelector('.ck').textContent = seen[b.dataset.tab] ? '✓' : ''; });
   const n = tabs.filter(b => seen[b.dataset.tab]).length;
   pg.querySelector('.tp-prog').textContent = n === tabs.length ? '✅ All sections visited' : `${n}/${tabs.length} sections visited`;
+  MOTION.reveal(pg.querySelector('.tp-panels'));
   if (!user) return;
   TTS.stop();
   history.replaceState(null, '', `#${id}${tab === 'learn' ? '' : '/' + tab}`);

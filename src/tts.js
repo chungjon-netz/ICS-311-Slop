@@ -289,9 +289,9 @@ onmessage = ({data: m}) => {
   function start(from){
     halt(); root = readRoot(); blocks = collect(root);
     if (!blocks.length){ toast('Nothing to read on this part of the page.'); return stop(); }
-    bar.hidden = false; fab.hidden = true; begin(from || 0);
+    bar.hidden = false; fab.hidden = true; document.body.classList.add('tts-open'); begin(from || 0);
   }
-  function stop(){ halt(); unmark(); setState('idle'); bar.hidden = true; fab.hidden = false; panel.hidden = true; root = null; }
+  function stop(){ halt(); unmark(); setState('idle'); bar.hidden = true; fab.hidden = false; panel.hidden = true; root = null; document.body.classList.remove('tts-open'); }
   function toggle(){
     if (state === 'idle') return start();
     if (state === 'playing'){ if (eng !== 'web' && src && wake) ctx.suspend(); else halt(); setState('paused'); return; }

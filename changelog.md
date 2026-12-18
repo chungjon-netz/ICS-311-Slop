@@ -4,6 +4,22 @@ Release notes for the ICS 311 Algorithms Study Hub. Entries are grouped by versi
 
 ---
 
+## v1.9.2 — Handwritten Final Crib Sheet (2026-12-17)
+
+- **New final crib sheet PDF.** The 2-page Final Exam PDF is redone as a handwritten notebook, modelled on the pencil notebook from the PHYS 152 study site. It uses the Margin Pencil lettering in black on 5 mm graph paper, US Letter portrait, three columns per page.
+- **Much more on the same two pages.** It now includes the running-time table, the master theorem cases, key pseudocode (PARTITION, LCS, Huffman, BFS, DFS, Kruskal, Prim/Dijkstra, Bellman-Ford, Floyd-Warshall), and worked traces (insertion sort, counting/radix, hashing with tombstones, BST successor, SCC, Johnson reweighting, Edmonds-Karp with its min cut, vertex cover).
+- **15 process sketches.** Recursion tree; BUILD-MAX-HEAP; PARTITION; BST delete; rotation; 2-3-4 split with its red-black form; activity selection; Huffman tree; DFS edge types; Union-Find with path compression; Kruskal/Prim; Dijkstra's shortest-path tree; residual graph with a back edge; doubled-MST TSP tour; P-FIB work/span.
+- **Fit-checked.** It's laid out at the largest size that fits exactly two pages (currently 6.8 pt, never below 6.5 pt). The build rejects any overflow, clipped table, sketch wider than its column, or leftover markup.
+
+## v1.9.1 — Smoother Scrolling (2026-12-17)
+
+Fixes the lag and leftover streaks introduced with the animations. Measured in Chrome traces of the same scripted scroll across five pages, compared with v1.9: paint work is down about 60%, raster tasks about 75% and layer rebuilds almost 90%. The home page and topic pages no longer have GPU stalls of 100 ms or more.
+
+- **No more streaks on the tab bar.** Pages and tabs no longer slide in as one giant layer, and the sticky tab bar no longer blurs the page behind it. Together these caused the remnants and much of the scrolling cost.
+- **Lighter effects.** The pointer-following card spotlight and the leaning buttons, which repainted on every mouse move, are replaced by a CSS hover glow. Large headers and the Topic of the Day card use flat tints instead of gradients (the first gradient caused a 100+ ms GPU stall). The home headline rises as one block instead of word by word.
+- **Cheaper scroll reveals.** Groups of cards reveal together, tall blocks aren't animated at all, and each batch is cleaned up in one pass. Two page-wide `:has()` style rules that made every small change re-check the whole page were replaced with simple classes.
+- **Marquee and progress bar.** The topic ticker only runs while it's on screen and no longer uses a mask, and the scroll-progress bar is driven by CSS instead of a scroll listener where supported.
+
 ## v1.9 — Motion & Showcase Refresh (2026-12-17)
 
 A visual refresh inspired by current Awwwards sites: bold display type, a moving topic ticker and gentle motion throughout.
