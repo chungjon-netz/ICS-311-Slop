@@ -504,9 +504,9 @@ a.chip.link:hover{border-color:var(--accent2);text-decoration:none}
 .lrn-ground .gr-topic{margin:22px 0 4px;padding-top:12px;border-top:1px solid var(--border)}
 
 /* topic pages: hero header + study-hub tabs (layout.js) */
-.tp-head{position:relative;padding:22px 24px 18px;border:1px solid var(--border);border-radius:var(--radius);background:linear-gradient(135deg,color-mix(in srgb,var(--tc,var(--accent)) 10%,transparent),var(--panel) 60%);box-shadow:inset 4px 0 0 var(--tc,var(--accent))}
+.tp-head{position:relative;padding:22px 24px 18px;border:1px solid var(--border);border-radius:var(--radius);background:color-mix(in srgb,var(--tc,var(--accent)) 6%,var(--panel));box-shadow:inset 4px 0 0 var(--tc,var(--accent))}
 .tp-head h1{margin-bottom:8px}.tp-head .lead{margin-bottom:4px}.tp-head .eli5-box{margin-bottom:0}
-.tp-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px calc(-1 * clamp(18px,3vw,64px)) 18px;padding:10px clamp(18px,3vw,64px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.tp-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px calc(-1 * clamp(18px,3vw,64px)) 18px;padding:10px clamp(18px,3vw,64px);background:var(--bg);border-bottom:1px solid var(--border)}
 .tp-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0}
 .tp-tabs::-webkit-scrollbar{display:none}
 .tp-tab{display:inline-flex;align-items:center;gap:6px;flex:none;padding:8px 13px;border:1px solid transparent;border-radius:10px;background:none;color:var(--muted);font:600 .9rem var(--sans);cursor:pointer;white-space:nowrap;transition:.15s}
@@ -561,8 +561,9 @@ a.chip.link:hover{border-color:var(--accent2);text-decoration:none}
 .tts-set label{display:flex;flex-direction:column;gap:4px;margin:10px 0;font-size:.85rem;font-weight:600}
 .tts-row{display:flex;gap:6px}.tts-row input{flex:1;min-width:0}
 .tts-set .tts-msg{margin:-4px 0 6px}
-body:has(.tts-bar:not([hidden])) main{padding-bottom:120px}
-@media (min-width:901px){body:has(main>.page:not(.hidden) .tp-tools) .tts-fab{display:none}}
+/* body classes set by tts.js / app.js (not :has(), which re-checks the whole page on every class change) */
+body.tts-open main{padding-bottom:120px}
+@media (min-width:901px){body.on-topic .tts-fab{display:none}}
 
 @media (max-width:900px){
   .stp{grid-template-columns:minmax(0,1fr)}
@@ -579,7 +580,7 @@ body:has(.tts-bar:not([hidden])) main{padding-bottom:120px}
 
 /* ======================= showcase & motion (showcase.js, motion.js) ======================= */
 /* display typography, Awwwards-style: big, tight, uppercase, with a small eyebrow above */
-.hero{position:relative;padding:clamp(18px,3vw,36px) 0 8px;--mx:-999px;--my:-999px;background:radial-gradient(520px circle at var(--mx) var(--my),rgba(139,92,246,.12),transparent 60%)}
+.hero{position:relative;padding:clamp(18px,3vw,36px) 0 8px}
 .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
 .hero-meta .eyebrow{margin:0}
 .hero-count{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid var(--border);border-radius:999px;background:var(--panel2);color:var(--text);font-size:.85rem}
@@ -594,9 +595,13 @@ h2.display-2{font-size:clamp(2.1rem,4.6vw,3.8rem);line-height:.95;letter-spacing
 main h1:not(.display){letter-spacing:-.03em}
 
 /* topic marquee */
-.marquee{position:relative;overflow:hidden;margin:28px calc(-1 * clamp(18px,3vw,64px)) 30px;padding:16px 0;border-block:1px solid var(--border);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.mq-track{display:flex;width:max-content;animation:mq 90s linear infinite}
-.marquee:hover .mq-track,.marquee:focus-within .mq-track{animation-play-state:paused}
+.marquee{position:relative;overflow:hidden;contain:paint;margin:28px calc(-1 * clamp(18px,3vw,64px)) 30px;padding:16px 0;border-block:1px solid var(--border)}
+.marquee::before,.marquee::after{content:'';position:absolute;top:0;bottom:0;width:7%;z-index:1;pointer-events:none}
+.marquee::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.marquee::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+.mq-track{display:flex;width:max-content;will-change:transform;animation:mq 90s linear infinite paused}
+.marquee.mq-on .mq-track{animation-play-state:running}
+.marquee.mq-on:hover .mq-track,.marquee.mq-on:focus-within .mq-track{animation-play-state:paused}
 .mq-set{display:flex;align-items:center;flex:none}
 .mq-item{display:inline-flex;align-items:baseline;gap:10px;padding:0 20px;font-size:clamp(1.25rem,2.4vw,2rem);font-weight:800;letter-spacing:-.03em;color:var(--text);white-space:nowrap;transition:color .2s}
 .mq-item:hover{color:var(--accent2);text-decoration:none}
@@ -606,7 +611,7 @@ main h1:not(.display){letter-spacing:-.03em}
 
 /* topic of the day (like a "site of the day" feature) */
 #totd{margin:26px 0}
-.totd{--mx:-999px;--my:-999px;position:relative;overflow:hidden;padding:clamp(22px,3vw,40px);border-color:color-mix(in srgb,var(--tc) 35%,var(--border));background:radial-gradient(560px circle at var(--mx) var(--my),color-mix(in srgb,var(--tc) 16%,transparent),transparent 55%),linear-gradient(135deg,color-mix(in srgb,var(--tc) 9%,transparent),var(--panel) 65%)}
+.totd{position:relative;overflow:hidden;padding:clamp(22px,3vw,40px);border-color:color-mix(in srgb,var(--tc) 35%,var(--border));background:color-mix(in srgb,var(--tc) 6%,var(--panel));box-shadow:inset 4px 0 0 var(--tc)}
 .totd-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
 .totd-meta>span:first-child{color:var(--text);font-weight:600}
 .totd-title{margin:14px 0 10px;font-size:clamp(2.2rem,6vw,5.2rem);line-height:.92;letter-spacing:-.05em;text-transform:uppercase;font-weight:850}
@@ -615,26 +620,26 @@ main h1:not(.display){letter-spacing:-.03em}
 .totd-q>summary{cursor:pointer;font-weight:600}
 .totd-q>div{margin-top:8px;color:var(--muted)}
 
-/* pointer spotlight on cards (motion.js sets --mx/--my) */
-.topic-card{--mx:-999px;--my:-999px;background-image:radial-gradient(380px circle at var(--mx) var(--my),color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%)}
-.tp-head{--mx:-999px;--my:-999px;background:radial-gradient(520px circle at var(--mx) var(--my),color-mix(in srgb,var(--tc,var(--accent)) 14%,transparent),transparent 60%),linear-gradient(135deg,color-mix(in srgb,var(--tc,var(--accent)) 10%,transparent),var(--panel) 60%)}
-.btn.primary{transition:.15s,translate .25s cubic-bezier(.2,.7,.1,1)}
+/* hover glow on topic cards: a pre-painted gradient layer that only changes opacity */
+.topic-card::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 60%)}
+.topic-card:hover::after{opacity:1}
 
 /* scroll progress */
-.scroll-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--accent2));pointer-events:none}
+.scroll-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--accent2));pointer-events:none;will-change:transform}
+@supports (animation-timeline:scroll()){.scroll-prog{animation:progGrow linear both;animation-timeline:scroll(root)}}
+@keyframes progGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 /* motion: only when motion.js is running and the reader hasn't asked for reduced motion */
 @media (prefers-reduced-motion:no-preference){
-  .motion .rv{opacity:0;translate:0 26px;transition:opacity .7s cubic-bezier(.2,.7,.1,1) var(--d,0ms),translate .8s cubic-bezier(.2,.7,.1,1) var(--d,0ms)}
+  .motion .rv{opacity:0;translate:0 16px;transition:opacity .5s cubic-bezier(.2,.7,.1,1),translate .5s cubic-bezier(.2,.7,.1,1)}
   .motion .rv.in{opacity:1;translate:0 0}
-  .motion .pg-in{animation:pgIn .55s cubic-bezier(.2,.7,.1,1)}
-  .motion .tp-panel:not([hidden]){animation:pgIn .4s cubic-bezier(.2,.7,.1,1)}
+  .motion h1.rise{animation:riseIn .8s cubic-bezier(.2,.7,.1,1) both}
   .sw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
   .split-go .sw>span{display:inline-block;animation:swUp .9s cubic-bezier(.2,.7,.1,1) both;animation-delay:calc(var(--i) * 55ms)}
   .sw>.gw{background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
   :is([data-theme=light],[data-theme=green]) .sw>.gw{background-image:linear-gradient(90deg,var(--accent),var(--accent2))}
 }
-@keyframes pgIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes riseIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 @keyframes swUp{from{transform:translateY(110%)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.mq-track{animation:none}.marquee{overflow-x:auto}.scroll-prog{display:none}}
 @media print{.rv{opacity:1!important;translate:none!important}.marquee,.scroll-prog{display:none}}
@@ -10520,6 +10525,7 @@ function tpShow(pg, tab, user){
   tabs.forEach(b => { b.classList.toggle('seen', !!seen[b.dataset.tab]); b.querySelector('.ck').textContent = seen[b.dataset.tab] ? '✓' : ''; });
   const n = tabs.filter(b => seen[b.dataset.tab]).length;
   pg.querySelector('.tp-prog').textContent = n === tabs.length ? '✅ All sections visited' : `${n}/${tabs.length} sections visited`;
+  MOTION.reveal(pg.querySelector('.tp-panels'));
   if (!user) return;
   TTS.stop();
   history.replaceState(null, '', `#${id}${tab === 'learn' ? '' : '/' + tab}`);
@@ -10818,9 +10824,9 @@ onmessage = ({data: m}) => {
   function start(from){
     halt(); root = readRoot(); blocks = collect(root);
     if (!blocks.length){ toast('Nothing to read on this part of the page.'); return stop(); }
-    bar.hidden = false; fab.hidden = true; begin(from || 0);
+    bar.hidden = false; fab.hidden = true; document.body.classList.add('tts-open'); begin(from || 0);
   }
-  function stop(){ halt(); unmark(); setState('idle'); bar.hidden = true; fab.hidden = false; panel.hidden = true; root = null; }
+  function stop(){ halt(); unmark(); setState('idle'); bar.hidden = true; fab.hidden = false; panel.hidden = true; root = null; document.body.classList.remove('tts-open'); }
   function toggle(){
     if (state === 'idle') return start();
     if (state === 'playing'){ if (eng !== 'web' && src && wake) ctx.suspend(); else halt(); setState('paused'); return; }
@@ -10916,35 +10922,44 @@ function renderShowcase(){
 setInterval(renderCountdown, 30000);
 
 // ======================= MOTION =======================
-// Awwwards-style motion, kept cheap (transform/opacity only) and fail-safe:
-//  - scroll reveals: cards and headings rise in as they enter the viewport. Content is only hidden
-//    once an IntersectionObserver is watching it, and the classes are removed after the reveal so
-//    hover effects and later re-renders are untouched;
+// Light, compositor-friendly motion (opacity/transform only, no per-frame JS while scrolling or
+// moving the mouse):
+//  - scroll reveals: small cards and headings rise in once as they enter the viewport. Tall blocks
+//    (notes panels, long cards) are left alone, since animating a huge layer is what causes jank
+//    and leftover paint. Content is only hidden while an IntersectionObserver is watching it, and the
+//    classes are removed after the reveal so nothing stays on its own layer;
 //  - page titles slide up word by word, then the original markup is restored;
-//  - page and tab changes fade in, stat numbers count up, cards follow the pointer with a soft
-//    spotlight, primary buttons lean toward the cursor, and a thin bar shows scroll progress.
-// Everything is skipped when the reader asks for reduced motion.
+//  - stat numbers count up;
+//  - the scroll-progress bar is a CSS scroll-driven animation where supported (no scroll listener);
+//  - the home marquee only runs while it is on screen.
+// Hover effects are pure CSS. Everything is skipped when the reader asks for reduced motion.
 const MOTION = (() => {
   const ok = !!window.IntersectionObserver && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const fine = !!(window.matchMedia && matchMedia('(pointer: fine)').matches);
   if (ok) document.documentElement.classList.add('motion');
-  const RV = ':is(.card, .tp-head, .chain-step, .vcard, .callout, .wk-head, .sec-head, .marquee, .cornell, .hero > :not(h1)):not([data-rv])';
-  const done = el => { el.classList.remove('rv', 'in'); el.style.removeProperty('--d'); };
+  // A grid is revealed as one block (one animating element instead of one per card); cards inside
+  // a revealed grid are skipped. Tall grids fall through to their cards.
+  const RV = ':is(.grid, .card, .chain-step, .vcard, .callout, .sec-head, .hero > :not(h1)):not([data-rv])';
+  // Each observer callback reveals its batch in one style pass and cleans it up in one more.
   const io = ok && new IntersectionObserver(es => {
-    let i = 0;
-    es.forEach(e => {
-      if (!e.isIntersecting) return;
-      const el = e.target; io.unobserve(el);
-      el.style.setProperty('--d', Math.min(i++, 6) * 70 + 'ms'); el.classList.add('in');
-      el.addEventListener('transitionend', () => done(el), {once: true}); setTimeout(() => done(el), 1600);
-    });
-  }, {rootMargin: '0px 0px -6% 0px', threshold: 0});
+    const els = es.filter(e => e.isIntersecting).map(e => e.target); if (!els.length) return;
+    els.forEach((el, i) => { io.unobserve(el); el.style.transitionDelay = Math.min(i, 5) * 60 + 'ms'; el.classList.add('in'); });
+    setTimeout(() => els.forEach(el => { el.classList.remove('rv', 'in'); el.style.transitionDelay = ''; }), 1000);
+  }, {rootMargin: '0px 0px -5% 0px', threshold: 0});
   function reveal(root){
     if (!ok || !root) return;
+    const max = innerHeight * 0.9, batch = [];
     root.querySelectorAll(RV).forEach(el => {
       el.dataset.rv = 1;
-      if (el.parentElement.closest('.rv, .qa, .tts-bar')) return;
-      el.classList.add('rv'); io.observe(el);
+      if (el.parentElement.closest('.rv, .qa, .tts-bar, .cornell')) return;
+      batch.push(el);
+    });
+    // Measure first, then write, so the scan costs one layout instead of one per element.
+    const h = batch.map(el => el.offsetHeight), chosen = new Set();
+    batch.forEach((el, i) => {
+      if (!h[i]){ delete el.dataset.rv; return; }
+      if (h[i] > max) return;
+      for (let p = el.parentElement; p && p !== root; p = p.parentElement) if (chosen.has(p)) return;
+      chosen.add(el); el.classList.add('rv'); io.observe(el);
     });
   }
   // Wrap each word (and each word of a gradient phrase) so it can slide up out of a clipping box.
@@ -10960,37 +10975,37 @@ const MOTION = (() => {
       else if (n.nodeType === 1 && n.tagName !== 'BR'){ const t = n.textContent; n.textContent = ''; n.append(words(t, n.classList.contains('grad') ? 'gw' : '')); }
     });
     h.classList.remove('split-go'); void h.offsetWidth; h.classList.add('split-go');
-    clearTimeout(h._t); h._t = setTimeout(() => { h.innerHTML = h._orig; h.classList.remove('split-go'); }, 1100 + i * 55);
+    clearTimeout(h._t); h._t = setTimeout(() => { h.innerHTML = h._orig; h.classList.remove('split-go'); }, 1000 + i * 50);
   }
   function countUp(root){
     if (!ok || !root) return;
     root.querySelectorAll('.stat').forEach(el => {
       const m = el.textContent.match(/^(\d+)(.*)$/); if (!m || +m[1] === 0) return;
       const to = +m[1], rest = m[2], t0 = performance.now();
-      const step = t => { const p = Math.min(1, (t - t0) / 900); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + rest; if (p < 1) requestAnimationFrame(step); };
+      const step = t => { const p = Math.min(1, (t - t0) / 800); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + rest; if (p < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     });
   }
   function page(pg){
     if (!ok || !pg) return;
-    pg.classList.remove('pg-in'); void pg.offsetWidth; pg.classList.add('pg-in');
-    splitTitle(pg.querySelector('h1')); reveal(pg); countUp(pg);
+    // The giant home headline rises as one block: splitting it puts each huge gradient word on its
+    // own GPU layer, which measured as a 100+ ms GPU stall. Normal-size titles keep the word reveal.
+    const h = pg.querySelector('h1');
+    if (h && h.classList.contains('display')){ h.classList.remove('rise'); void h.offsetWidth; h.classList.add('rise'); setTimeout(() => h.classList.remove('rise'), 1000); }
+    else splitTitle(h);
+    reveal(pg); countUp(pg);
   }
-  if (ok){
-    // Pointer spotlight on cards and the magnetic lean on primary buttons (mouse only).
-    let raf = 0, ev = null;
-    if (fine) document.addEventListener('pointermove', e => { ev = e; if (!raf) raf = requestAnimationFrame(() => {
-      raf = 0; const t = ev.target.closest ? ev.target : null; if (!t) return;
-      const c = t.closest('.topic-card, .totd, .tp-head, .hero');
-      if (c){ const r = c.getBoundingClientRect(); c.style.setProperty('--mx', ev.clientX - r.left + 'px'); c.style.setProperty('--my', ev.clientY - r.top + 'px'); }
-      const b = t.closest('.btn.primary');
-      if (b){ const r = b.getBoundingClientRect(); b.style.translate = `${((ev.clientX - r.left) / r.width - 0.5) * 8}px ${((ev.clientY - r.top) / r.height - 0.5) * 6}px`; }
-    }); }, {passive: true});
-    document.addEventListener('pointerout', e => { const b = e.target.closest && e.target.closest('.btn.primary'); if (b && !b.contains(e.relatedTarget)) b.style.translate = ''; });
-    // Scroll progress bar.
-    document.body.insertAdjacentHTML('afterbegin', '<div class="scroll-prog" aria-hidden="true"></div>');
+  // Scroll progress: CSS scroll-timeline when available, otherwise one passive rAF-throttled listener.
+  document.body.insertAdjacentHTML('afterbegin', '<div class="scroll-prog" aria-hidden="true"></div>');
+  if (!(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'))){
     const bar = document.querySelector('.scroll-prog'); let sraf = 0;
     addEventListener('scroll', () => { if (!sraf) sraf = requestAnimationFrame(() => { sraf = 0; const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; }); }, {passive: true});
+  }
+  // The marquee animates only while visible, so it never costs frames on other parts of the page.
+  if (window.IntersectionObserver){
+    const mio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('mq-on', e.isIntersecting)));
+    const watch = () => document.querySelectorAll('.marquee:not([data-mq])').forEach(m => { m.dataset.mq = 1; mio.observe(m); });
+    watch(); addEventListener('hashchange', watch);
   }
   return {page, reveal, ok};
 })();
@@ -11334,6 +11349,7 @@ function route(){
   mountDeep(pg);
   if (pg) pg.querySelectorAll('.qa[data-topic], .qa[data-topics]').forEach(mountQA);
   mountLectureFor(id); extrasFor(id); MOTION.page(pg);
+  document.body.classList.toggle('on-topic', !!(pg && pg.querySelector('.tp-tools')));
   document.querySelector('.sidebar').classList.remove('open');
   window.scrollTo(0, 0);
 }
