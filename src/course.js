@@ -187,7 +187,7 @@ function renderHome(){
       return `<div class="wk-head"><b>📅 Week ${o.w}</b><span class="stat-label">${weekRange(o.w)}</span>${evs.map(e => `<span class="pill" style="color:${e.color}">${e.d.toLocaleDateString('en-US', {weekday: 'short'})} ${fmtD(e.d)} · ${e.title}</span>`).join('')}</div>` + (o.ids.length ? `<div class="grid g3">${o.ids.map(topicCard).join('')}</div>` : `<p class="wk-empty">No new ${g.name} topics this week.</p>`);
     }).join('') + '</div>';
   }).join('');
-  renderCalendar();
+  renderCalendar(); renderShowcase();
   document.querySelectorAll('.group-cards[data-group]').forEach(el => { el.innerHTML = GROUPS.find(x => x.id === el.dataset.group).topics.map(topicCard).join(''); });
 }
 function renderVideos(){

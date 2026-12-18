@@ -4,6 +4,15 @@ Release notes for the ICS 311 Algorithms Study Hub. Entries are grouped by versi
 
 ---
 
+## v1.9 — Motion & Showcase Refresh (2026-12-17)
+
+A visual refresh inspired by current Awwwards sites: bold display type, a moving topic ticker and gentle motion throughout.
+
+- **New home hero.** An oversized "Algorithms Study Hub." headline, a live countdown to the next exam (now the final, Fri Dec 18, 9:45 AM), and Awwwards-style section headings ("Topics, by week.").
+- **Topic marquee.** Every topic scrolls past in a large ticker under the hero; hover to pause, click to open a topic.
+- **Topic of the day.** A featured card picks one topic each day, shows your score on it, offers a quick self-check from its ground-up explanation, and links to Learn and Practice. "Another topic" shuffles.
+- **Motion.** Cards and headings rise in as you scroll, page titles slide up word by word, pages and tabs fade in, stats count up, cards follow the pointer with a soft spotlight, primary buttons lean toward the cursor, and a thin bar at the top shows scroll progress. All of it turns off when your system asks for reduced motion, and printing shows everything.
+
 ## v1.8 — Study-Hub Layout & Read Aloud (2026-12-07)
 
 Topic pages are reorganized so each part of studying has its own place, and any page can be read aloud.
